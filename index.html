@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhysicsLab — Interactive JEE &amp; NEET Physics Simulations</title>
+  <style>
+    :root {
+      --bg: #eef2f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --navy: #071126;
+      --navy-mid: #0f1e3f;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --cyan: #06b6d4;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* ================= CREATIVE PHYSICS HERO ================= */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 18% 20%, #162e63 0%, #09152e 55%, #050b18 100%);
+      color: #f8fafc;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    #heroBgCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 20px 22px 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(37, 99, 235, 0.36));
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title span.accent {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .formula-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.5px;
+      color: #bae6fd;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ================= MODULE SELECTOR CARDS ================= */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .selector-grid { grid-template-columns: 1fr; }
+    }
+
+    .mod-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 13px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.62);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .mod-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(15, 31, 66, 0.84);
+    }
+
+    .mod-card.active {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(14, 116, 144, 0.3));
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45), 0 10px 24px rgba(2, 6, 23, 0.4);
+      color: #ffffff;
+    }
+
+    .mod-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mod-card.active .mod-icon {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(125, 211, 252, 0.6);
+    }
+
+    .mod-meta { min-width: 0; flex: 1; }
+
+    .mod-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mod-active-dot {
+      display: none;
+      font-size: 10px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #38bdf8;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .mod-card.active .mod-active-dot { display: inline-block; }
+
+    .mod-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mod-desc {
+      font-size: 11.5px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .mod-card.active .mod-desc { color: #cbd5e1; }
+
+    /* ================= MAIN WORKSPACE ================= */
+    .workspace {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 18px 22px 36px;
+    }
+
+    .sim-panel { display: none; }
+    .sim-panel.active { display: block; }
+
+    .sim-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sim-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .badge.cyan { background: #0284c7; }
+    .badge.emerald { background: #059669; }
+
+    .sim-header h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sim-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover { background: var(--primary-soft); border-color: #93c5fd; }
+    .preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(330px, 0.92fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .canvas-box {
+      width: 100%;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f8fafc 100%);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .canvas-box canvas {
+      display: block;
+      width: 100%;
+    }
+
+    /* Controls */
+    .btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.primary:hover { background: #1d4ed8; }
+
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+      margin-left: auto;
+    }
+
+    .speed-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 10px;
+      border: none;
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .speed-btn.active { background: var(--primary); color: #fff; }
+
+    .slider-group { margin-bottom: 12px; }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .slider-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select.sel-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .formula-box {
+      background: #0b1426;
+      color: #e2e8f0;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11.8px;
+      line-height: 1.6;
+    }
+
+    .formula-box .hl { color: #38bdf8; font-weight: 700; }
+    .formula-box .em { color: #34d399; font-weight: 700; }
+    .formula-box .am { color: #fbbf24; font-weight: 700; }
+
+    /* Telemetry Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .telemetry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .stat-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .stat-value.blue { color: var(--primary); }
+    .stat-value.emerald { color: var(--emerald); }
+    .stat-value.amber { color: var(--amber); }
+    .stat-value.red { color: var(--red); }
+
+    /* Energy bars & Tables */
+    .energy-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .energy-row { margin-bottom: 10px; }
+    .energy-row:last-child { margin-bottom: 0; }
+
+    .energy-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-seg { height: 100%; transition: width 0.05s linear; }
+
+    .table-wrap { overflow-x: auto; }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .compare-table th {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    .pill-status {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .pill-pure { background: var(--emerald-soft); color: var(--emerald); }
+    .pill-slip { background: var(--amber-soft); color: var(--amber); }
+    .pill-slide { background: var(--violet-soft); color: var(--violet); }
+    .pill-sink { background: var(--red-soft); color: var(--red); }
+
+    /* Quiz */
+    .quiz-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-tab {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .quiz-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .quiz-q {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 12.5px;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .quiz-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: #065f46; font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+
+    .quiz-fb {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.3px;
+      display: none;
+    }
+
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: var(--emerald-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .quiz-fb.no { background: var(--amber-soft); color: #92400e; border: 1px solid #fde68a; }
+
+    .footer-bar {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- ================= CREATIVE PHYSICS PORTAL HEADER ================= -->
+  <header class="hero">
+    <canvas id="heroBgCanvas" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <ellipse cx="14" cy="14" rx="11.5" ry="4.8" transform="rotate(30 14 14)" stroke="#38bdf8" stroke-width="1.7"/>
+              <ellipse cx="14" cy="14" rx="11.5" ry="4.8" transform="rotate(-30 14 14)" stroke="#818cf8" stroke-width="1.7"/>
+              <ellipse cx="14" cy="14" rx="11.5" ry="4.8" transform="rotate(90 14 14)" stroke="#34d399" stroke-width="1.5" opacity="0.85"/>
+              <circle cx="14" cy="14" r="2.7" fill="#fbbf24"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Physics<span class="accent">Lab</span> Interactive Studio</div>
+            <div class="brand-sub">Class 11 JEE Main / Advanced &amp; NEET Visual Mechanics &amp; Fluids Portal &middot; 100% Offline-Ready</div>
+          </div>
+        </div>
+        <div class="hero-badges">
+          <span class="formula-chip">a_net = &radic;(a_t&sup2; + a_c&sup2;)</span>
+          <span class="formula-chip">a = g&middot;sin&theta; / (1 + k)</span>
+          <span class="formula-chip">P = P&#8320; + &rho;g_eff&middot;h</span>
+        </div>
+      </div>
+
+      <!-- Module Selector -->
+      <nav class="selector-grid" aria-label="Select Physics Simulation">
+        <button type="button" class="mod-card active" data-module="m1" id="nav-m1">
+          <div class="mod-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="9.5" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.12)"/>
+              <line x1="14" y1="14" x2="21.5" y2="9" stroke="#f8fafc" stroke-width="1.8"/>
+              <circle cx="21.5" cy="9" r="2.2" fill="#fbbf24"/>
+              <path d="M21.5 9 L25 14" stroke="#34d399" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M21.5 9 L16 12.6" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="mod-meta">
+            <div class="mod-num"><span>Module 01</span><span class="mod-active-dot">Active</span></div>
+            <div class="mod-name">Rotational Kinematics</div>
+            <div class="mod-desc">Rigid Body &middot; a_t vs a_c Vectors &middot; Revs</div>
+          </div>
+        </button>
+
+        <button type="button" class="mod-card" data-module="m2" id="nav-m2">
+          <div class="mod-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <polygon points="4,23 24,23 4,9" fill="rgba(129,140,248,0.2)" stroke="#818cf8" stroke-width="1.8"/>
+              <circle cx="11.5" cy="11.2" r="3.4" fill="#38bdf8"/>
+              <circle cx="17.5" cy="15.4" r="3.4" stroke="#fb7185" stroke-width="2" fill="none"/>
+            </svg>
+          </div>
+          <div class="mod-meta">
+            <div class="mod-num"><span>Module 02</span><span class="mod-active-dot">Active</span></div>
+            <div class="mod-name">Rolling Motion &amp; Friction</div>
+            <div class="mod-desc">Incline Race &middot; &mu;_min Slipping &middot; Energy</div>
+          </div>
+        </button>
+
+        <button type="button" class="mod-card" data-module="m3" id="nav-m3">
+          <div class="mod-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect x="5" y="4" width="18" height="20" rx="2.5" stroke="#94a3b8" stroke-width="1.7"/>
+              <rect x="6" y="9" width="16" height="7" fill="rgba(251,191,36,0.38)"/>
+              <rect x="6" y="16" width="16" height="7" fill="rgba(56,189,248,0.45)"/>
+              <rect x="10.5" y="11" width="7" height="9" rx="1" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.3"/>
+            </svg>
+          </div>
+          <div class="mod-meta">
+            <div class="mod-num"><span>Module 03</span><span class="mod-active-dot">Active</span></div>
+            <div class="mod-name">Fluid Statics &amp; Buoyancy</div>
+            <div class="mod-desc">Layered Liquids &middot; Elevator g_eff &middot; P(y)</div>
+          </div>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ===================================================================== -->
+    <!-- MODULE 1: ROTATIONAL KINEMATICS & RIGID BODY EXPLORER                 -->
+    <!-- ===================================================================== -->
+    <section class="sim-panel active" id="panel-m1">
+      <div class="sim-header">
+        <div class="sim-title-wrap">
+          <span class="badge">Module 1</span>
+          <div>
+            <h2>Rotational Kinematics &amp; Rigid Body Explorer</h2>
+            <div class="sim-sub">Explore &omega;&#8320;, &alpha;, radius r, tangential vs. centripetal acceleration vectors, and &omega;(t) graphs</div>
+          </div>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" data-m1-preset="braking">JEE PYQ: 120 rpm Motor</button>
+          <button type="button" class="preset-btn" data-m1-preset="cylinder">In-Class: Solid Cylinder</button>
+          <button type="button" class="preset-btn" data-m1-preset="reversal">Multi-Concept: Reversal</button>
+        </div>
+      </div>
+
+      <div class="layout-grid">
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Rotating Rigid Disc &amp; Acceleration Vectors at Point P</div>
+              <div class="card-tag" id="m1-preset-banner">JEE PYQ: Motor at 120 rpm stops in 10 s</div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="m1-disc-canvas" height="330"></canvas>
+            </div>
+            <div style="margin-top:12px;" class="telemetry-grid">
+              <div class="stat-tile">
+                <div class="stat-label">Angular Velocity (&omega;)</div>
+                <div class="stat-value blue" id="m1-val-omega">12.57 rad/s</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">Revolutions (&theta;/2&pi;)</div>
+                <div class="stat-value" id="m1-val-revs">0.00 rev</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">Tangential (a_t = r&alpha;)</div>
+                <div class="stat-value emerald" id="m1-val-at">-1.26 m/s&sup2;</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">Centripetal (a_c = r&omega;&sup2;)</div>
+                <div class="stat-value red" id="m1-val-ac">157.9 m/s&sup2;</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Live &omega;(t) Graph &amp; Net Acceleration Readout</div>
+              <div class="card-tag" id="m1-net-tag">a_net = 157.9 m/s&sup2; &middot; &phi; = 0.5&deg;</div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="m1-graph-canvas" height="175"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Simulation Controls</div>
+              <div class="card-tag" id="m1-time">t = 0.00 s</div>
+            </div>
+
+            <div class="btn-bar">
+              <button type="button" class="btn primary" id="m1-play">&#9654; Play</button>
+              <button type="button" class="btn" id="m1-step">+0.1 s</button>
+              <button type="button" class="btn" id="m1-reset">&#8635; Reset</button>
+              <div class="speed-group">
+                <button type="button" class="speed-btn" data-m1-speed="0.25">0.25&times;</button>
+                <button type="button" class="speed-btn" data-m1-speed="0.5">0.5&times;</button>
+                <button type="button" class="speed-btn active" data-m1-speed="1">1&times;</button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Initial Angular Velocity (&omega;&#8320;)</span><span class="slider-val" id="m1-lbl-w0">12.57 rad/s</span></div>
+              <input type="range" id="m1-sl-w0" min="-15" max="15" step="0.01" value="12.57" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Angular Acceleration (&alpha;)</span><span class="slider-val" id="m1-lbl-alpha">-1.26 rad/s&sup2;</span></div>
+              <input type="range" id="m1-sl-alpha" min="-6" max="6" step="0.01" value="-1.26" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Point P Radius (r)</span><span class="slider-val" id="m1-lbl-r">1.00 m</span></div>
+              <input type="range" id="m1-sl-r" min="0.25" max="2.00" step="0.05" value="1.00" />
+            </div>
+
+            <div class="toggle-row">
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-v" checked /> Velocity v</label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-at" checked /> a_t (r&alpha;)</label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-ac" checked /> a_c (r&omega;&sup2;)</label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-anet" checked /> a_net</label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-stop" checked /> Auto-stop at &omega;=0</label>
+            </div>
+
+            <div class="formula-box">
+              <div><span class="hl">&omega;(t)</span> = &omega;&#8320; + &alpha;t &nbsp;|&nbsp; <span class="hl">&theta;(t)</span> = &omega;&#8320;t + &frac12;&alpha;t&sup2;</div>
+              <div><span class="em">a_t = r&alpha;</span> (tangent) &nbsp;|&nbsp; <span class="am">a_c = r&omega;&sup2;</span> (radial inward)</div>
+              <div>tan &phi; = |a_t / a_c| = |&alpha;| / &omega;&sup2; (independent of r!)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Predict Before You Simulate</div>
+            </div>
+            <div class="quiz-tabs" id="m1-quiz-tabs"></div>
+            <div class="quiz-q" id="m1-quiz-q"></div>
+            <div class="quiz-opts" id="m1-quiz-opts"></div>
+            <div class="quiz-fb" id="m1-quiz-fb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 2: ROLLING MOTION & FRICTION ON INCLINES                       -->
+    <!-- ===================================================================== -->
+    <section class="sim-panel" id="panel-m2">
+      <div class="sim-header">
+        <div class="sim-title-wrap">
+          <span class="badge cyan">Module 2</span>
+          <div>
+            <h2>Rolling Motion &amp; Friction on Inclines</h2>
+            <div class="sim-sub">Side-by-side incline race comparing pure rolling, threshold slipping, and live energy conservation</div>
+          </div>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" data-m2-preset="classic">Classic JEE Race</button>
+          <button type="button" class="preset-btn" data-m2-preset="threshold">JEE Adv: Threshold Slipping</button>
+          <button type="button" class="preset-btn" data-m2-preset="frictionless">Frictionless Trap (&mu; = 0)</button>
+        </div>
+      </div>
+
+      <div class="layout-grid">
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Side-by-Side Incline Race (Length L = 10.0 m)</div>
+              <div class="card-tag" id="m2-preset-banner">Preset: Solid Sphere vs. Ring (Pure Rolling)</div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="m2-race-canvas" height="310"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Live Energy Split (% of Initial Potential Energy mgh)</div>
+              <div class="energy-legend">
+                <span><span class="dot" style="background:#64748b"></span>PE (U)</span>
+                <span><span class="dot" style="background:#2563eb"></span>K_trans</span>
+                <span><span class="dot" style="background:#059669"></span>K_rot</span>
+                <span><span class="dot" style="background:#d97706"></span>Slip Heat</span>
+              </div>
+            </div>
+            <div class="energy-row">
+              <div class="energy-meta">
+                <span style="color:#2563eb" id="m2-en-lbl-a">Body A &mdash; Solid Sphere</span>
+                <span id="m2-en-txt-a">U: 100% | K_t: 0% | K_r: 0%</span>
+              </div>
+              <div class="bar-track" id="m2-bar-a"></div>
+            </div>
+            <div class="energy-row">
+              <div class="energy-meta">
+                <span style="color:#dc2626" id="m2-en-lbl-b">Body B &mdash; Hollow Ring</span>
+                <span id="m2-en-txt-b">U: 100% | K_t: 0% | K_r: 0%</span>
+              </div>
+              <div class="bar-track" id="m2-bar-b"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Body (I = k&middot;mR&sup2;)</th>
+                    <th>Regime</th>
+                    <th>&mu;_min</th>
+                    <th>Accel (a)</th>
+                    <th>Speed (v)</th>
+                    <th>K_rot / K_trans</th>
+                    <th>Finish Time</th>
+                  </tr>
+                </thead>
+                <tbody id="m2-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Race &amp; Incline Controls</div>
+              <div class="card-tag" id="m2-time">t = 0.00 s</div>
+            </div>
+
+            <div class="btn-bar">
+              <button type="button" class="btn primary" id="m2-play">&#9654; Release Bodies</button>
+              <button type="button" class="btn" id="m2-step">+0.05 s</button>
+              <button type="button" class="btn" id="m2-reset">&#8635; Reset</button>
+              <div class="speed-group">
+                <button type="button" class="speed-btn" data-m2-speed="0.25">0.25&times;</button>
+                <button type="button" class="speed-btn" data-m2-speed="0.5">0.5&times;</button>
+                <button type="button" class="speed-btn active" data-m2-speed="1">1&times;</button>
+              </div>
+            </div>
+
+            <div class="two-col">
+              <div>
+                <div class="slider-label"><span style="color:#2563eb">&#9632; Body A (Upper)</span></div>
+                <select class="sel-input" id="m2-sel-a">
+                  <option value="solid_sphere" selected>Solid Sphere (k = 2/5)</option>
+                  <option value="solid_cyl">Solid Disc (k = 1/2)</option>
+                  <option value="hollow_sphere">Hollow Sphere (k = 2/3)</option>
+                  <option value="ring">Hollow Ring (k = 1)</option>
+                </select>
+              </div>
+              <div>
+                <div class="slider-label"><span style="color:#dc2626">&#9632; Body B (Lower)</span></div>
+                <select class="sel-input" id="m2-sel-b">
+                  <option value="solid_sphere">Solid Sphere (k = 2/5)</option>
+                  <option value="solid_cyl">Solid Disc (k = 1/2)</option>
+                  <option value="hollow_sphere">Hollow Sphere (k = 2/3)</option>
+                  <option value="ring" selected>Hollow Ring (k = 1)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Incline Angle (&theta;)</span><span class="slider-val" id="m2-lbl-theta">30&deg;</span></div>
+              <input type="range" id="m2-sl-theta" min="10" max="60" step="1" value="30" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Friction Coefficient (&mu; = &mu;_s = &mu;_k)</span><span class="slider-val" id="m2-lbl-mu">0.40</span></div>
+              <input type="range" id="m2-sl-mu" min="0" max="0.80" step="0.01" value="0.40" />
+            </div>
+
+            <div class="formula-box">
+              <div>Pure rolling condition: <span class="hl">&mu; &ge; [k / (1 + k)] &middot; tan &theta;</span></div>
+              <div>Pure rolling accel: <span class="em">a = g&middot;sin &theta; / (1 + k)</span> (zero heat loss)</div>
+              <div>Slipping accel: <span class="am">a = g&middot;(sin &theta; &minus; &mu;&middot;cos &theta;)</span>, &alpha; = &mu;g&middot;cos &theta; / (kR)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Predict Before You Simulate</div>
+            </div>
+            <div class="quiz-tabs" id="m2-quiz-tabs"></div>
+            <div class="quiz-q" id="m2-quiz-q"></div>
+            <div class="quiz-opts" id="m2-quiz-opts"></div>
+            <div class="quiz-fb" id="m2-quiz-fb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MODULE 3: FLUID STATICS, BUOYANCY & LAYERED LIQUIDS                   -->
+    <!-- ===================================================================== -->
+    <section class="sim-panel" id="panel-m3">
+      <div class="sim-header">
+        <div class="sim-title-wrap">
+          <span class="badge emerald">Module 3</span>
+          <div>
+            <h2>Fluid Statics, Buoyancy &amp; Layered Liquids</h2>
+            <div class="sim-sub">Two immiscible liquids, floating/straddling cylinder, accelerating elevator frame (g_eff), and live P(y) graph</div>
+          </div>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="preset-btn active" data-m3-preset="interface">JEE Main: Oil + Water Float</button>
+          <button type="button" class="preset-btn" data-m3-preset="elevator">Elevator Trap (a_y = +5 m/s&sup2;)</button>
+          <button type="button" class="preset-btn" data-m3-preset="sunk">JEE Adv: Sunk Normal Force</button>
+        </div>
+      </div>
+
+      <div class="layout-grid">
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Virtual Layered Tank &amp; Live Depth&ndash;Pressure P(y) Graph</div>
+              <div class="card-tag" id="m3-preset-banner">Preset: 50% Oil / 50% Water Interface Equilibrium</div>
+            </div>
+            <div class="canvas-box">
+              <canvas id="m3-fluid-canvas" height="360"></canvas>
+            </div>
+            <div style="margin-top:12px;" class="telemetry-grid">
+              <div class="stat-tile">
+                <div class="stat-label">Effective Gravity (g_eff)</div>
+                <div class="stat-value blue" id="m3-val-geff">9.80 m/s&sup2;</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">Total Buoyancy (F_B)</div>
+                <div class="stat-value emerald" id="m3-val-fb">1764 N</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">Apparent Weight (W_eff)</div>
+                <div class="stat-value amber" id="m3-val-w">1764 N</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-label">Floor Normal Force (N)</div>
+                <div class="stat-value red" id="m3-val-n">0 N</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Equilibrium &amp; Submersion Breakdown (Cylinder Area A = 0.20 m&sup2;)</div>
+              <span class="pill-status pill-pure" id="m3-regime-pill">Straddling Interface</span>
+            </div>
+            <div class="table-wrap">
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>Submerged Height</th>
+                    <th>% of Length L</th>
+                    <th>Buoyant Force</th>
+                    <th>Gauge Pressure at Bottom</th>
+                  </tr>
+                </thead>
+                <tbody id="m3-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Tank, Block &amp; Elevator Controls</div>
+              <button type="button" class="btn" id="m3-reset" style="padding:5px 10px;font-size:12px;">&#8635; Reset</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Top Liquid Density (&rho;&#8321;, Layer 1)</span><span class="slider-val" id="m3-lbl-r1">800 kg/m&sup3;</span></div>
+              <input type="range" id="m3-sl-r1" min="500" max="1400" step="20" value="800" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Bottom Liquid Density (&rho;&#8322;, Layer 2)</span><span class="slider-val" id="m3-lbl-r2">1000 kg/m&sup3;</span></div>
+              <input type="range" id="m3-sl-r2" min="800" max="2600" step="20" value="1000" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Cylinder Density (&rho;_b)</span><span class="slider-val" id="m3-lbl-rb">900 kg/m&sup3;</span></div>
+              <input type="range" id="m3-sl-rb" min="400" max="2400" step="20" value="900" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Cylinder Height (L)</span><span class="slider-val" id="m3-lbl-L">1.00 m</span></div>
+              <input type="range" id="m3-sl-L" min="0.40" max="1.60" step="0.05" value="1.00" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Elevator Vertical Acceleration (a_y)</span><span class="slider-val" id="m3-lbl-ay">0.0 m/s&sup2;</span></div>
+              <input type="range" id="m3-sl-ay" min="-6.0" max="10.0" step="0.5" value="0.0" />
+            </div>
+
+            <div class="formula-box">
+              <div><span class="hl">g_eff = g + a_y</span> &nbsp;|&nbsp; <span class="hl">dP/dy = &rho;&middot;g_eff</span></div>
+              <div>Interface float: <span class="em">h&#8322;/L = (&rho;_b &minus; &rho;&#8321;) / (&rho;&#8322; &minus; &rho;&#8321;)</span></div>
+              <div>Equilibrium: <span class="am">F_B + N = &rho;_b&middot;A&middot;L&middot;g_eff</span> (depth is a_y-invariant!)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Predict Before You Simulate</div>
+            </div>
+            <div class="quiz-tabs" id="m3-quiz-tabs"></div>
+            <div class="quiz-q" id="m3-quiz-q"></div>
+            <div class="quiz-opts" id="m3-quiz-opts"></div>
+            <div class="quiz-fb" id="m3-quiz-fb"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-bar">
+    <div><strong>PhysicsLab Interactive Studio</strong> &mdash; Single-File Self-Contained Portal (Modules 1, 2 &amp; 3)</div>
+    <div>Tip: Bookmark <code>#m1</code>, <code>#m2</code>, or <code>#m3</code> to jump directly to a simulation.</div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function setupHiDPI(canvas, logicalHeight) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(300, canvas.parentElement.clientWidth || 600);
+        const h = logicalHeight || parseInt(canvas.getAttribute("height"), 10) || 300;
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          canvas.style.height = h + "px";
+        }
+        const ctx = canvas.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      function drawArrow(ctx, x1, y1, x2, y2, color, width, label, labelOffset) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 3) return;
+        const ang = Math.atan2(dy, dx);
+        const head = Math.min(10, Math.max(6, len * 0.25));
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width || 2.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
+        ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fill();
+
+        if (label) {
+          ctx.font = "700 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
+          const ox = (labelOffset && labelOffset.x) || 8;
+          const oy = (labelOffset && labelOffset.y) || -6;
+          ctx.fillText(label, x2 + ox, y2 + oy);
+        }
+        ctx.restore();
+      }
+
+      /* ===================================================================== */
+      /* HERO ANIMATED PHYSICS BACKDROP                                        */
+      /* ===================================================================== */
+      const HeroBg = (function () {
+        const canvas = document.getElementById("heroBgCanvas");
+        let t = 0;
+        let rafId = null;
+
+        function draw() {
+          const rect = canvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = Math.max(320, Math.floor(rect.width));
+          const h = Math.max(160, Math.floor(rect.height));
+          if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+            canvas.width = Math.round(w * dpr);
+            canvas.height = Math.round(h * dpr);
+          }
+          const ctx = canvas.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          // Subtle coordinate grid
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+          ctx.lineWidth = 1;
+          for (let x = 0; x < w; x += 48) {
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+          }
+          for (let y = 0; y < h; y += 48) {
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+          }
+
+          // Travelling sine wave (wave optics / SHM motif)
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (let x = 0; x <= w; x += 8) {
+            const y = h * 0.52 + Math.sin(x * 0.015 - t * 1.4) * 22 * Math.sin(x * 0.004 + t * 0.4);
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          // Orbital atom/planetary arcs on right side
+          const cx = w * 0.86;
+          const cy = h * 0.46;
+          const orbits = [
+            { rx: 95, ry: 34, rot: 0.45, spd: 0.9, col: "rgba(56,189,248,0.28)", dot: "#38bdf8" },
+            { rx: 120, ry: 40, rot: -0.42, spd: -0.65, col: "rgba(129,140,248,0.25)", dot: "#818cf8" }
+          ];
+          orbits.forEach((o) => {
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(o.rot);
+            ctx.strokeStyle = o.col;
+            ctx.lineWidth = 1.3;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, o.rx, o.ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            const px = Math.cos(t * o.spd) * o.rx;
+            const py = Math.sin(t * o.spd) * o.ry;
+            ctx.fillStyle = o.dot;
+            ctx.beginPath();
+            ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          });
+
+          t += 0.016;
+          rafId = requestAnimationFrame(draw);
+        }
+
+        return {
+          start: function () { if (!rafId) rafId = requestAnimationFrame(draw); }
+        };
+      })();
+
+      /* ===================================================================== */
+      /* MODULE 1: ROTATIONAL KINEMATICS & RIGID BODY EXPLORER                 */
+      /* ===================================================================== */
+      const Mod1 = (function () {
+        const TWO_PI = Math.PI * 2;
+        const PRESETS = {
+          braking: {
+            name: "JEE PYQ: Motor at 120 rpm stops in 10 s",
+            omega0: +(4 * Math.PI).toFixed(2),
+            alpha: +(-0.4 * Math.PI).toFixed(2),
+            r: 1.0,
+            stopAtZero: true
+          },
+          cylinder: {
+            name: "In-Class Practice: Solid cylinder, \u03c9\u2080 = 0, \u03b1 = 4.0 rad/s\u00b2",
+            omega0: 0,
+            alpha: 4.0,
+            r: 1.0,
+            stopAtZero: false
+          },
+          reversal: {
+            name: "Multi-Concept Reversal: \u03c9\u2080 = 10 rad/s, \u03b1 = -2.5 rad/s\u00b2",
+            omega0: 10.0,
+            alpha: -2.5,
+            r: 1.0,
+            stopAtZero: false
+          }
+        };
+
+        const QUIZZES = [
+          {
+            label: "Q1 (JEE PYQ)",
+            preset: "braking",
+            q: "A motor rotating at 120 rpm is switched off and comes to rest in 10 s with uniform retardation. How many revolutions does it complete?",
+            opts: ["A) 5 revolutions", "B) 10 revolutions", "C) 12 revolutions", "D) 20 revolutions"],
+            ans: 1,
+            exp: "\u03c9\u2080 = 120 rpm = 2 rev/s. Average angular speed = (2 + 0)/2 = 1 rev/s, so in 10 s it completes 10 revolutions (\u03b8 \u2248 62.8 rad)."
+          },
+          {
+            label: "Q2 (Reversal)",
+            preset: "reversal",
+            q: "In the Reversal case (\u03c9\u2080 = 10 rad/s, \u03b1 = -2.5 rad/s\u00b2), what is the net linear acceleration of rim point P at t = 4.0 s when \u03c9 = 0?",
+            opts: [
+              "A) Zero, because the disc momentarily stops",
+              "B) Purely centripetal (radially inward)",
+              "C) Purely tangential (a_net = |r\u03b1| = 2.5 m/s\u00b2)",
+              "D) Infinite, because rotation reverses"
+            ],
+            ans: 2,
+            exp: "At t = 4.0 s, \u03c9 = 0 so centripetal a_c = r\u03c9\u00b2 = 0, while \u03b1 = -2.5 rad/s\u00b2 remains nonzero, leaving purely tangential acceleration a_t = r\u03b1."
+          },
+          {
+            label: "Q3 (What-If r)",
+            preset: "cylinder",
+            q: "A disc starts from rest (\u03c9\u2080 = 0) with constant \u03b1 = 4 rad/s\u00b2. If you double point P's radius r from 1 m to 2 m, how does angle \u03c6 between a_net and the radius change at t = 2 s?",
+            opts: [
+              "A) \u03c6 doubles",
+              "B) \u03c6 halves",
+              "C) \u03c6 stays completely unchanged",
+              "D) \u03c6 becomes 90\u00b0"
+            ],
+            ans: 2,
+            exp: "tan \u03c6 = |a_t / a_c| = |r\u03b1 / (r\u03c9\u00b2)| = |\u03b1|/\u03c9\u00b2. Radius r cancels out completely!"
+          }
+        ];
+
+        const state = {
+          omega0: PRESETS.braking.omega0,
+          alpha: PRESETS.braking.alpha,
+          r: 1.0,
+          stopAtZero: true,
+          t: 0,
+          theta: 0,
+          omega: PRESETS.braking.omega0,
+          playing: false,
+          speed: 1,
+          showV: true,
+          showAt: true,
+          showAc: true,
+          showAnet: true,
+          history: [{ t: 0, w: PRESETS.braking.omega0 }],
+          quizIdx: 0,
+          lastTs: null,
+          rafId: null
+        };
+
+        const els = {
+          disc: document.getElementById("m1-disc-canvas"),
+          graph: document.getElementById("m1-graph-canvas"),
+          banner: document.getElementById("m1-preset-banner"),
+          time: document.getElementById("m1-time"),
+          play: document.getElementById("m1-play"),
+          step: document.getElementById("m1-step"),
+          reset: document.getElementById("m1-reset"),
+          slW0: document.getElementById("m1-sl-w0"),
+          slAlpha: document.getElementById("m1-sl-alpha"),
+          slR: document.getElementById("m1-sl-r"),
+          lblW0: document.getElementById("m1-lbl-w0"),
+          lblAlpha: document.getElementById("m1-lbl-alpha"),
+          lblR: document.getElementById("m1-lbl-r"),
+          chkV: document.getElementById("m1-chk-v"),
+          chkAt: document.getElementById("m1-chk-at"),
+          chkAc: document.getElementById("m1-chk-ac"),
+          chkAnet: document.getElementById("m1-chk-anet"),
+          chkStop: document.getElementById("m1-chk-stop"),
+          valOmega: document.getElementById("m1-val-omega"),
+          valRevs: document.getElementById("m1-val-revs"),
+          valAt: document.getElementById("m1-val-at"),
+          valAc: document.getElementById("m1-val-ac"),
+          netTag: document.getElementById("m1-net-tag"),
+          qTabs: document.getElementById("m1-quiz-tabs"),
+          qText: document.getElementById("m1-quiz-q"),
+          qOpts: document.getElementById("m1-quiz-opts"),
+          qFb: document.getElementById("m1-quiz-fb")
+        };
+
+        function pause() {
+          state.playing = false;
+          state.lastTs = null;
+          if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+          els.play.textContent = "\u25b6 Play";
+        }
+
+        function resetSim() {
+          pause();
+          state.t = 0;
+          state.theta = 0;
+          state.omega = state.omega0;
+          state.history = [{ t: 0, w: state.omega0 }];
+          render();
+        }
+
+        function advance(dt) {
+          const prevW = state.omega;
+          let nextT = state.t + dt;
+          let nextW = state.omega0 + state.alpha * nextT;
+
+          if (state.stopAtZero && state.alpha !== 0 && prevW !== 0 && ((prevW > 0 && nextW <= 0) || (prevW < 0 && nextW >= 0))) {
+            const tZero = -state.omega0 / state.alpha;
+            if (tZero >= state.t) {
+              nextT = tZero;
+              nextW = 0;
+              pause();
+            }
+          }
+          if (nextT >= 15) {
+            nextT = 15;
+            nextW = state.omega0 + state.alpha * nextT;
+            pause();
+          }
+
+          state.t = nextT;
+          state.omega = nextW;
+          state.theta = state.omega0 * state.t + 0.5 * state.alpha * state.t * state.t;
+          state.history.push({ t: state.t, w: state.omega });
+          if (state.history.length > 900) state.history.shift();
+        }
+
+        function loop(ts) {
+          if (!state.playing) return;
+          if (state.lastTs === null) state.lastTs = ts;
+          const dt = Math.min(0.05, (ts - state.lastTs) / 1000) * state.speed;
+          state.lastTs = ts;
+          advance(dt);
+          render();
+          if (state.playing) state.rafId = requestAnimationFrame(loop);
+        }
+
+        function renderDisc() {
+          const { ctx, w, h } = setupHiDPI(els.disc, 330);
+          ctx.clearRect(0, 0, w, h);
+
+          const cx = w * 0.5;
+          const cy = h * 0.52;
+          const maxR = Math.min(w * 0.34, h * 0.38);
+          const discR = maxR;
+          const pRadiusPx = (state.r / 2.0) * discR;
+
+          // Disc shadow & body
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, discR, 0, TWO_PI);
+          const grad = ctx.createRadialGradient(cx - discR * 0.25, cy - discR * 0.25, 10, cx, cy, discR);
+          grad.addColorStop(0, "#eff6ff");
+          grad.addColorStop(0.75, "#dbeafe");
+          grad.addColorStop(1, "#bfdbfe");
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.lineWidth = 2.5;
+          ctx.strokeStyle = "#2563eb";
+          ctx.stroke();
+
+          // Spokes
+          ctx.strokeStyle = "rgba(37, 99, 235, 0.22)";
+          ctx.lineWidth = 1.4;
+          for (let i = 0; i < 8; i++) {
+            const ang = -state.theta + (i * Math.PI) / 4;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(ang) * discR, cy + Math.sin(ang) * discR);
+            ctx.stroke();
+          }
+
+          // Reference spoke for P
+          const phiP = -state.theta;
+          const px = cx + Math.cos(phiP) * pRadiusPx;
+          const py = cy + Math.sin(phiP) * pRadiusPx;
+
+          ctx.strokeStyle = "#1d4ed8";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(px, py);
+          ctx.stroke();
+
+          // Orbit dashed ring of point P
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "rgba(15, 23, 42, 0.22)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, pRadiusPx, 0, TWO_PI);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Center hub
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4.5, 0, TWO_PI);
+          ctx.fill();
+
+          // Unit vectors at P (math CCW -> screen angle = -theta, tangent CCW = (-sin(-theta), cos(-theta))? Wait: math +theta is CCW, screen y is down!)
+          // In screen coords: x = cx + r*cos(-theta), y = cy + r*sin(-theta).
+          // d/d(theta): dx = r*sin(-theta) = -r*sin(theta), dy = -r*cos(-theta) = -r*cos(theta).
+          const tx = Math.sin(phiP);   // tangent in +omega (CCW) direction: sin(-theta) = -sin(theta)
+          const ty = -Math.cos(phiP);  // -cos(-theta) = -cos(theta)
+          const rxIn = -Math.cos(phiP);
+          const ryIn = -Math.sin(phiP);
+
+          const v = state.r * state.omega;
+          const at = state.r * state.alpha;
+          const ac = state.r * state.omega * state.omega;
+
+          const scaleV = (val) => Math.sign(val) * Math.min(72, Math.abs(val) * 4.5);
+          const scaleA = (val) => Math.sign(val) * Math.min(76, Math.sqrt(Math.abs(val)) * 9.5);
+
+          if (state.showV && Math.abs(v) > 0.05) {
+            const lv = scaleV(v);
+            drawArrow(ctx, px, py, px + tx * lv, py + ty * lv, "#2563eb", 2.4, "v");
+          }
+          if (state.showAt && Math.abs(at) > 0.02) {
+            const lat = scaleA(at);
+            drawArrow(ctx, px, py, px + tx * lat, py + ty * lat, "#059669", 2.4, "a_t");
+          }
+          if (state.showAc && ac > 0.05) {
+            const lac = scaleA(ac);
+            drawArrow(ctx, px, py, px + rxIn * lac, py + ryIn * lac, "#dc2626", 2.4, "a_c", { x: -12, y: -9 });
+          }
+          if (state.showAnet && Math.hypot(at, ac) > 0.05) {
+            const lat = scaleA(at);
+            const lac = scaleA(ac);
+            drawArrow(ctx, px, py, px + tx * lat + rxIn * lac, py + ty * lat + ryIn * lac, "#7c3aed", 2.6, "a_net", { x: -16, y: 15 });
+          }
+
+          // Point P dot
+          ctx.fillStyle = "#f59e0b";
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(px, py, 6, 0, TWO_PI);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "700 12px -apple-system, sans-serif";
+          ctx.fillText("P (r = " + state.r.toFixed(2) + " m)", 14, 22);
+          ctx.fillStyle = "#475569";
+          ctx.font = "600 11.5px -apple-system, sans-serif";
+          ctx.fillText("CCW = positive \u03c9", w - 122, 22);
+          ctx.restore();
+        }
+
+        function renderGraph() {
+          const { ctx, w, h } = setupHiDPI(els.graph, 175);
+          ctx.clearRect(0, 0, w, h);
+
+          const padL = 48, padR = 18, padT = 18, padB = 28;
+          const gw = w - padL - padR;
+          const gh = h - padT - padB;
+          const tMax = Math.max(10, Math.ceil(state.t + 1));
+          const wMax = 16;
+
+          const xOf = (t) => padL + (t / tMax) * gw;
+          const yOf = (val) => padT + gh * 0.5 - (val / wMax) * (gh * 0.46);
+
+          // Axes
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh);
+          ctx.moveTo(padL, yOf(0)); ctx.lineTo(padL + gw, yOf(0));
+          ctx.stroke();
+
+          ctx.fillStyle = "#64748b";
+          ctx.font = "600 10.5px -apple-system, sans-serif";
+          ctx.fillText("+16", 12, yOf(16) + 4);
+          ctx.fillText("0", 30, yOf(0) + 4);
+          ctx.fillText("-16", 14, yOf(-16) + 4);
+          ctx.fillText("t (s)", padL + gw - 22, padT + gh + 18);
+          ctx.fillText("\u03c9 (rad/s)", 6, 12);
+
+          // Shaded area (displacement)
+          if (state.history.length > 1) {
+            ctx.beginPath();
+            ctx.moveTo(xOf(state.history[0].t), yOf(0));
+            state.history.forEach((pt) => ctx.lineTo(xOf(pt.t), yOf(Math.max(-wMax, Math.min(wMax, pt.w)))));
+            ctx.lineTo(xOf(state.history[state.history.length - 1].t), yOf(0));
+            ctx.closePath();
+            ctx.fillStyle = "rgba(37, 99, 235, 0.14)";
+            ctx.fill();
+
+            ctx.beginPath();
+            state.history.forEach((pt, idx) => {
+              const x = xOf(pt.t);
+              const y = yOf(Math.max(-wMax, Math.min(wMax, pt.w)));
+              if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            });
+            ctx.strokeStyle = "#2563eb";
+            ctx.lineWidth = 2.4;
+            ctx.stroke();
+          }
+
+          // Current marker
+          const cx = xOf(state.t);
+          const cy = yOf(Math.max(-wMax, Math.min(wMax, state.omega)));
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 4.5, 0, TWO_PI);
+          ctx.fill();
+        }
+
+        function render() {
+          els.time.textContent = "t = " + state.t.toFixed(2) + " s";
+          els.lblW0.textContent = state.omega0.toFixed(2) + " rad/s";
+          els.lblAlpha.textContent = state.alpha.toFixed(2) + " rad/s\u00b2";
+          els.lblR.textContent = state.r.toFixed(2) + " m";
+
+          const revs = state.theta / TWO_PI;
+          const at = state.r * state.alpha;
+          const ac = state.r * state.omega * state.omega;
+          const anet = Math.hypot(at, ac);
+          const phiDeg = anet > 1e-6 ? (Math.atan2(Math.abs(at), ac) * 180) / Math.PI : 0;
+
+          els.valOmega.textContent = state.omega.toFixed(2) + " rad/s";
+          els.valRevs.textContent = revs.toFixed(2) + " rev";
+          els.valAt.textContent = at.toFixed(2) + " m/s\u00b2";
+          els.valAc.textContent = ac.toFixed(1) + " m/s\u00b2";
+          els.netTag.textContent = "a_net = " + anet.toFixed(1) + " m/s\u00b2 \u00b7 \u03c6 = " + phiDeg.toFixed(1) + "\u00b0";
+
+          renderDisc();
+          renderGraph();
+        }
+
+        function applyPreset(key) {
+          const p = PRESETS[key];
+          if (!p) return;
+          state.omega0 = p.omega0;
+          state.alpha = p.alpha;
+          state.r = p.r;
+          state.stopAtZero = p.stopAtZero;
+          els.slW0.value = p.omega0;
+          els.slAlpha.value = p.alpha;
+          els.slR.value = p.r;
+          els.chkStop.checked = p.stopAtZero;
+          els.banner.textContent = p.name;
+          document.querySelectorAll("[data-m1-preset]").forEach((b) => b.classList.toggle("active", b.dataset.m1Preset === key));
+          resetSim();
+        }
+
+        function renderQuiz() {
+          els.qTabs.innerHTML = "";
+          QUIZZES.forEach((item, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-tab" + (idx === state.quizIdx ? " active" : "");
+            btn.textContent = item.label;
+            btn.addEventListener("click", () => {
+              state.quizIdx = idx;
+              applyPreset(item.preset);
+              renderQuiz();
+            });
+            els.qTabs.appendChild(btn);
+          });
+          const cur = QUIZZES[state.quizIdx];
+          els.qText.textContent = cur.q;
+          els.qOpts.innerHTML = "";
+          els.qFb.className = "quiz-fb";
+          els.qFb.textContent = "";
+          cur.opts.forEach((opt, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "quiz-opt";
+            b.textContent = opt;
+            b.addEventListener("click", () => {
+              const all = els.qOpts.querySelectorAll(".quiz-opt");
+              all.forEach((el, i) => {
+                el.classList.remove("correct", "wrong");
+                if (i === cur.ans) el.classList.add("correct");
+                else if (i === idx) el.classList.add("wrong");
+              });
+              els.qFb.className = "quiz-fb show " + (idx === cur.ans ? "ok" : "no");
+              els.qFb.textContent = (idx === cur.ans ? "Correct! " : "Not quite — ") + cur.exp;
+            });
+            els.qOpts.appendChild(b);
+          });
+        }
+
+        // Bind events
+        els.play.addEventListener("click", () => {
+          if (state.playing) { pause(); }
+          else {
+            state.playing = true;
+            state.lastTs = null;
+            els.play.textContent = "\u23f8 Pause";
+            state.rafId = requestAnimationFrame(loop);
+          }
+        });
+        els.step.addEventListener("click", () => { pause(); advance(0.1); render(); });
+        els.reset.addEventListener("click", resetSim);
+        document.querySelectorAll("[data-m1-speed]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.speed = parseFloat(btn.dataset.m1Speed);
+            document.querySelectorAll("[data-m1-speed]").forEach((b) => b.classList.toggle("active", b === btn));
+          });
+        });
+        document.querySelectorAll("[data-m1-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreset(btn.dataset.m1Preset));
+        });
+        els.slW0.addEventListener("input", () => { state.omega0 = parseFloat(els.slW0.value); resetSim(); });
+        els.slAlpha.addEventListener("input", () => { state.alpha = parseFloat(els.slAlpha.value); resetSim(); });
+        els.slR.addEventListener("input", () => { state.r = parseFloat(els.slR.value); render(); });
+        els.chkV.addEventListener("change", () => { state.showV = els.chkV.checked; render(); });
+        els.chkAt.addEventListener("change", () => { state.showAt = els.chkAt.checked; render(); });
+        els.chkAc.addEventListener("change", () => { state.showAc = els.chkAc.checked; render(); });
+        els.chkAnet.addEventListener("change", () => { state.showAnet = els.chkAnet.checked; render(); });
+        els.chkStop.addEventListener("change", () => { state.stopAtZero = els.chkStop.checked; });
+
+        renderQuiz();
+        render();
+
+        return { pause, render };
+      })();
+
+      /* ===================================================================== */
+      /* MODULE 2: ROLLING MOTION & FRICTION ON INCLINES                       */
+      /* ===================================================================== */
+      const Mod2 = (function () {
+        const G = 9.8;
+        const TRACK_L = 10.0;
+        const BODY_R = 0.5;
+
+        const SHAPES = {
+          solid_sphere:  { name: "Solid Sphere",  short: "Solid Sphere (k = 2/5)", k: 0.4,   style: "solid" },
+          solid_cyl:     { name: "Solid Disc",    short: "Solid Disc (k = 1/2)",   k: 0.5,   style: "disc" },
+          hollow_sphere: { name: "Hollow Sphere", short: "Hollow Sphere (k = 2/3)",k: 2 / 3, style: "hollow" },
+          ring:          { name: "Hollow Ring",   short: "Hollow Ring (k = 1)",    k: 1.0,   style: "ring" }
+        };
+
+        const PRESETS = {
+          classic: { banner: "Preset: Solid Sphere vs. Ring (Pure Rolling)", bodyA: "solid_sphere", bodyB: "ring", theta: 30, mu: 0.40 },
+          threshold: { banner: "Preset: \u03b8 = 45\u00b0, \u03bc = 0.35 \u2014 Sphere Rolls Purely, Ring Slips!", bodyA: "solid_sphere", bodyB: "ring", theta: 45, mu: 0.35 },
+          frictionless: { banner: "Preset: \u03bc = 0 \u2014 Pure Sliding (Zero Rotation, Both Tie!)", bodyA: "solid_sphere", bodyB: "ring", theta: 30, mu: 0.00 }
+        };
+
+        const QUIZZES = [
+          {
+            label: "Q1 (Race)",
+            preset: "classic",
+            q: "A Solid Sphere (k = 2/5) and a Hollow Ring (k = 1) of different masses and radii are released from rest on a rough incline (\u03b8 = 30\u00b0, \u03bc = 0.40). Which reaches the bottom first?",
+            opts: [
+              "A) The heavier one reaches first",
+              "B) The Solid Sphere always reaches first (smaller k)",
+              "C) The Hollow Ring reaches first (larger rotational inertia)",
+              "D) Both tie because g\u00b7sin \u03b8 is identical"
+            ],
+            ans: 1,
+            exp: "For pure rolling, a = g\u00b7sin \u03b8 / (1 + k), independent of mass and radius. Smaller k puts more energy into translation, so the Solid Sphere wins."
+          },
+          {
+            label: "Q2 (Slipping)",
+            preset: "threshold",
+            q: "At \u03b8 = 45\u00b0 and \u03bc = 0.35, compare a Solid Sphere (\u03bc_min = 0.286) and a Hollow Ring (\u03bc_min = 0.500). What happens?",
+            opts: [
+              "A) Both roll without slipping",
+              "B) Both slip down the incline",
+              "C) Solid Sphere rolls purely; Hollow Ring slips & generates friction heat",
+              "D) Hollow Ring reaches the bottom with zero energy loss"
+            ],
+            ans: 2,
+            exp: "Since 0.286 < 0.35 < 0.500, static friction suffices for the Solid Sphere but falls short for the Ring, causing the Ring to slip and lose mechanical energy to heat."
+          },
+          {
+            label: "Q3 (Energy)",
+            preset: "classic",
+            q: "During pure rolling of a Hollow Ring (k = 1) down a rough incline, what fraction of its kinetic energy is rotational?",
+            opts: ["A) 28.6%", "B) 33.3%", "C) 50.0%", "D) 100%"],
+            ans: 2,
+            exp: "K_rot / K_trans = k = 1, so rotational and translational KE are equal (50% each of total KE)."
+          }
+        ];
+
+        const state = {
+          bodyA: "solid_sphere",
+          bodyB: "ring",
+          theta: 30,
+          mu: 0.40,
+          t: 0,
+          playing: false,
+          speed: 1,
+          quizIdx: 0,
+          lastTs: null,
+          rafId: null
+        };
+
+        const els = {
+          canvas: document.getElementById("m2-race-canvas"),
+          banner: document.getElementById("m2-preset-banner"),
+          time: document.getElementById("m2-time"),
+          play: document.getElementById("m2-play"),
+          step: document.getElementById("m2-step"),
+          reset: document.getElementById("m2-reset"),
+          selA: document.getElementById("m2-sel-a"),
+          selB: document.getElementById("m2-sel-b"),
+          slTheta: document.getElementById("m2-sl-theta"),
+          slMu: document.getElementById("m2-sl-mu"),
+          lblTheta: document.getElementById("m2-lbl-theta"),
+          lblMu: document.getElementById("m2-lbl-mu"),
+          enLblA: document.getElementById("m2-en-lbl-a"),
+          enLblB: document.getElementById("m2-en-lbl-b"),
+          enTxtA: document.getElementById("m2-en-txt-a"),
+          enTxtB: document.getElementById("m2-en-txt-b"),
+          barA: document.getElementById("m2-bar-a"),
+          barB: document.getElementById("m2-bar-b"),
+          tbody: document.getElementById("m2-tbody"),
+          qTabs: document.getElementById("m2-quiz-tabs"),
+          qText: document.getElementById("m2-quiz-q"),
+          qOpts: document.getElementById("m2-quiz-opts"),
+          qFb: document.getElementById("m2-quiz-fb")
+        };
+
+        function solveBody(shapeKey, t) {
+          const sh = SHAPES[shapeKey];
+          const rad = (state.theta * Math.PI) / 180;
+          const sinT = Math.sin(rad);
+          const cosT = Math.cos(rad);
+          const muMin = (sh.k / (1 + sh.k)) * Math.tan(rad);
+
+          let regime, pillCls, a, alpha;
+          if (state.mu <= 1e-4) {
+            regime = "Frictionless Slide";
+            pillCls = "pill-slide";
+            a = G * sinT;
+            alpha = 0;
+          } else if (state.mu + 1e-6 >= muMin) {
+            regime = "Pure Rolling";
+            pillCls = "pill-pure";
+            a = (G * sinT) / (1 + sh.k);
+            alpha = a / BODY_R;
+          } else {
+            regime = "Slipping";
+            pillCls = "pill-slip";
+            a = Math.max(0, G * (sinT - state.mu * cosT));
+            alpha = (state.mu * G * cosT) / (sh.k * BODY_R);
+          }
+
+          const tFinish = a > 1e-5 ? Math.sqrt((2 * TRACK_L) / a) : Infinity;
+          const tEff = Math.min(t, tFinish);
+          const s = Math.min(TRACK_L, 0.5 * a * tEff * tEff);
+          const v = a * tEff;
+          const omega = alpha * tEff;
+          const angle = 0.5 * alpha * tEff * tEff;
+
+          const E0 = G * TRACK_L * sinT;
+          const pe = E0 > 0 ? Math.max(0, (G * (TRACK_L - s) * sinT) / E0) * 100 : 0;
+          const kt = E0 > 0 ? (0.5 * v * v / E0) * 100 : 0;
+          const kr = E0 > 0 ? (0.5 * sh.k * (omega * BODY_R) * (omega * BODY_R) / E0) * 100 : 0;
+          const heat = Math.max(0, 100 - pe - kt - kr);
+          const kRatio = kt > 0.01 ? kr / kt : (regime === "Pure Rolling" ? sh.k : 0);
+
+          return { sh, muMin, regime, pillCls, a, v, omega, angle, s, tFinish, finished: t >= tFinish - 1e-4, pe, kt, kr, heat, kRatio };
+        }
+
+        function pause() {
+          state.playing = false;
+          state.lastTs = null;
+          if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+          els.play.textContent = "\u25b6 Release Bodies";
+        }
+
+        function resetSim() {
+          pause();
+          state.t = 0;
+          render();
+        }
+
+        function loop(ts) {
+          if (!state.playing) return;
+          if (state.lastTs === null) state.lastTs = ts;
+          const dt = Math.min(0.05, (ts - state.lastTs) / 1000) * state.speed;
+          state.lastTs = ts;
+          state.t += dt;
+          const rA = solveBody(state.bodyA, state.t);
+          const rB = solveBody(state.bodyB, state.t);
+          if (rA.finished && rB.finished) {
+            state.t = Math.max(rA.tFinish, rB.tFinish);
+            pause();
+          }
+          render();
+          if (state.playing) state.rafId = requestAnimationFrame(loop);
+        }
+
+        function drawBodyGlyph(ctx, x, y, r, angle, style, color, label) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          if (style === "solid") {
+            const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 2, 0, 0, r);
+            g.addColorStop(0, "#93c5fd");
+            g.addColorStop(1, color);
+            ctx.fillStyle = g;
+            ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6; ctx.stroke();
+          } else if (style === "disc") {
+            ctx.fillStyle = color;
+            ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+          } else if (style === "hollow") {
+            ctx.fillStyle = color;
+            ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#f8fafc";
+            ctx.beginPath(); ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2); ctx.fill();
+          } else {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(0, 0, r - 2.5, 0, Math.PI * 2); ctx.stroke();
+          }
+          // Orientation spoke
+          ctx.strokeStyle = style === "ring" ? "#0f172a" : "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(r - 2, 0); ctx.stroke();
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath(); ctx.arc(r - 3, 0, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.font = "700 11.5px -apple-system, sans-serif";
+          ctx.fillStyle = color;
+          ctx.textAlign = "center";
+          ctx.fillText(label, x, y - r - 6);
+          ctx.restore();
+        }
+
+        function renderCanvas(rA, rB) {
+          const { ctx, w, h } = setupHiDPI(els.canvas, 310);
+          ctx.clearRect(0, 0, w, h);
+
+          const rad = (state.theta * Math.PI) / 180;
+          const padX = 56;
+          const baseY = h - 30;
+          const maxRun = w - padX * 2;
+          const maxRise = h - 134;
+          const rampPx = Math.min(maxRun / Math.cos(rad), maxRise / Math.sin(rad));
+          const runPx = rampPx * Math.cos(rad);
+          const risePx = rampPx * Math.sin(rad);
+
+          const topX = (w - runPx) * 0.5;
+          const topY = baseY - risePx;
+          const botX = topX + runPx;
+          const botY = baseY;
+
+          // Ramp triangle
+          ctx.fillStyle = "#e2e8f0";
+          ctx.strokeStyle = "#64748b";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(topX, topY);
+          ctx.lineTo(botX, botY);
+          ctx.lineTo(topX, botY);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Angle arc
+          ctx.strokeStyle = "#2563eb";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.arc(botX, botY, 34, Math.PI, Math.PI + rad, false);
+          ctx.stroke();
+          ctx.fillStyle = "#1d4ed8";
+          ctx.font = "700 12px -apple-system, sans-serif";
+          ctx.fillText("\u03b8 = " + state.theta + "\u00b0", botX - 84, botY - 10);
+
+          const ux = Math.cos(rad), uy = Math.sin(rad);
+          const nx = Math.sin(rad), ny = -Math.cos(rad);
+
+          // Upper dashed lane for Body A
+          const radPx = 15;
+          const laneGap = 40;
+          ctx.save();
+          ctx.setLineDash([5, 5]);
+          ctx.strokeStyle = "rgba(37, 99, 235, 0.28)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(topX + nx * laneGap, topY + ny * laneGap);
+          ctx.lineTo(botX + nx * laneGap, botY + ny * laneGap);
+          ctx.stroke();
+          ctx.restore();
+
+          // Distance ticks
+          ctx.fillStyle = "#475569";
+          ctx.font = "600 10.5px -apple-system, sans-serif";
+          [0, 5, 10].forEach((m) => {
+            const frac = m / TRACK_L;
+            const tx = topX + ux * rampPx * frac;
+            const ty = topY + uy * rampPx * frac;
+            ctx.fillText(m + "m", tx - 14, ty + 16);
+          });
+
+          const fA = rA.s / TRACK_L;
+          const fB = rB.s / TRACK_L;
+          const ax = topX + ux * rampPx * fA + nx * (laneGap + radPx);
+          const ay = topY + uy * rampPx * fA + ny * (laneGap + radPx);
+          const bx = topX + ux * rampPx * fB + nx * radPx;
+          const by = topY + uy * rampPx * fB + ny * radPx;
+
+          drawBodyGlyph(ctx, ax, ay, radPx, rA.angle, rA.sh.style, "#2563eb", "A");
+          drawBodyGlyph(ctx, bx, by, radPx, rB.angle, rB.sh.style, "#dc2626", "B");
+        }
+
+        function setBar(el, r) {
+          el.innerHTML =
+            '<div class="bar-seg" style="width:' + r.pe.toFixed(1) + '%;background:#64748b"></div>' +
+            '<div class="bar-seg" style="width:' + r.kt.toFixed(1) + '%;background:#2563eb"></div>' +
+            '<div class="bar-seg" style="width:' + r.kr.toFixed(1) + '%;background:#059669"></div>' +
+            '<div class="bar-seg" style="width:' + r.heat.toFixed(1) + '%;background:#d97706"></div>';
+        }
+
+        function render() {
+          const rA = solveBody(state.bodyA, state.t);
+          const rB = solveBody(state.bodyB, state.t);
+
+          els.time.textContent = "t = " + state.t.toFixed(2) + " s";
+          els.lblTheta.textContent = state.theta + "\u00b0";
+          els.lblMu.textContent = state.mu.toFixed(2);
+
+          els.enLblA.textContent = "Body A \u2014 " + rA.sh.name;
+          els.enLblB.textContent = "Body B \u2014 " + rB.sh.name;
+          const fmtEn = (r) =>
+            "U: " + r.pe.toFixed(0) + "% | K_t: " + r.kt.toFixed(0) + "% | K_r: " + r.kr.toFixed(0) + "%" +
+            (r.heat > 0.5 ? " | Heat: " + r.heat.toFixed(0) + "%" : "");
+          els.enTxtA.textContent = fmtEn(rA);
+          els.enTxtB.textContent = fmtEn(rB);
+          setBar(els.barA, rA);
+          setBar(els.barB, rB);
+
+          const rowHtml = (r, color) =>
+            "<tr>" +
+              '<td style="font-weight:700;color:' + color + '">' + r.sh.short + "</td>" +
+              '<td><span class="pill-status ' + r.pillCls + '">' + r.regime + "</span></td>" +
+              "<td>" + r.muMin.toFixed(3) + "</td>" +
+              "<td>" + r.a.toFixed(2) + " m/s&sup2;</td>" +
+              "<td>" + r.v.toFixed(2) + " m/s</td>" +
+              "<td>" + r.kRatio.toFixed(2) + "</td>" +
+              "<td>" + (r.finished ? r.tFinish.toFixed(2) + " s" : "&mdash;") + "</td>" +
+            "</tr>";
+          els.tbody.innerHTML = rowHtml(rA, "#2563eb") + rowHtml(rB, "#dc2626");
+
+          renderCanvas(rA, rB);
+        }
+
+        function applyPreset(key) {
+          const p = PRESETS[key];
+          if (!p) return;
+          state.bodyA = p.bodyA;
+          state.bodyB = p.bodyB;
+          state.theta = p.theta;
+          state.mu = p.mu;
+          els.selA.value = p.bodyA;
+          els.selB.value = p.bodyB;
+          els.slTheta.value = p.theta;
+          els.slMu.value = p.mu;
+          els.banner.textContent = p.banner;
+          document.querySelectorAll("[data-m2-preset]").forEach((b) => b.classList.toggle("active", b.dataset.m2Preset === key));
+          resetSim();
+        }
+
+        function renderQuiz() {
+          els.qTabs.innerHTML = "";
+          QUIZZES.forEach((item, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-tab" + (idx === state.quizIdx ? " active" : "");
+            btn.textContent = item.label;
+            btn.addEventListener("click", () => {
+              state.quizIdx = idx;
+              applyPreset(item.preset);
+              renderQuiz();
+            });
+            els.qTabs.appendChild(btn);
+          });
+          const cur = QUIZZES[state.quizIdx];
+          els.qText.textContent = cur.q;
+          els.qOpts.innerHTML = "";
+          els.qFb.className = "quiz-fb";
+          els.qFb.textContent = "";
+          cur.opts.forEach((opt, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "quiz-opt";
+            b.textContent = opt;
+            b.addEventListener("click", () => {
+              const all = els.qOpts.querySelectorAll(".quiz-opt");
+              all.forEach((el, i) => {
+                el.classList.remove("correct", "wrong");
+                if (i === cur.ans) el.classList.add("correct");
+                else if (i === idx) el.classList.add("wrong");
+              });
+              els.qFb.className = "quiz-fb show " + (idx === cur.ans ? "ok" : "no");
+              els.qFb.textContent = (idx === cur.ans ? "Correct! " : "Not quite — ") + cur.exp;
+            });
+            els.qOpts.appendChild(b);
+          });
+        }
+
+        els.play.addEventListener("click", () => {
+          if (state.playing) { pause(); }
+          else {
+            const rA = solveBody(state.bodyA, state.t);
+            const rB = solveBody(state.bodyB, state.t);
+            if (rA.finished && rB.finished) state.t = 0;
+            state.playing = true;
+            state.lastTs = null;
+            els.play.textContent = "\u23f8 Pause";
+            state.rafId = requestAnimationFrame(loop);
+          }
+        });
+        els.step.addEventListener("click", () => { pause(); state.t += 0.05; render(); });
+        els.reset.addEventListener("click", resetSim);
+        document.querySelectorAll("[data-m2-speed]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.speed = parseFloat(btn.dataset.m2Speed);
+            document.querySelectorAll("[data-m2-speed]").forEach((b) => b.classList.toggle("active", b === btn));
+          });
+        });
+        document.querySelectorAll("[data-m2-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreset(btn.dataset.m2Preset));
+        });
+        els.selA.addEventListener("change", () => { state.bodyA = els.selA.value; resetSim(); });
+        els.selB.addEventListener("change", () => { state.bodyB = els.selB.value; resetSim(); });
+        els.slTheta.addEventListener("input", () => { state.theta = parseInt(els.slTheta.value, 10); resetSim(); });
+        els.slMu.addEventListener("input", () => { state.mu = parseFloat(els.slMu.value); resetSim(); });
+
+        renderQuiz();
+        render();
+
+        return { pause, render };
+      })();
+
+      /* ===================================================================== */
+      /* MODULE 3: FLUID STATICS, BUOYANCY & LAYERED LIQUIDS                   */
+      /* ===================================================================== */
+      const Mod3 = (function () {
+        const G = 9.8;
+        const AREA = 0.20; // m^2 cylinder cross-section
+        const H1 = 2.0;    // m depth of top liquid
+        const H2 = 2.0;    // m depth of bottom liquid
+
+        const PRESETS = {
+          interface: {
+            banner: "Preset: 50% Oil / 50% Water Interface Equilibrium",
+            r1: 800, r2: 1000, rb: 900, L: 1.0, ay: 0.0
+          },
+          elevator: {
+            banner: "Preset: Upward Elevator (a_y = +5 m/s\u00b2) \u2014 Watch Depth Stay Constant!",
+            r1: 800, r2: 1000, rb: 900, L: 1.0, ay: 5.0
+          },
+          sunk: {
+            banner: "Preset: Heavy Block (\u03c1_b > \u03c1\u2082) \u2014 Floor Normal Force N > 0",
+            r1: 800, r2: 1200, rb: 1800, L: 1.0, ay: 0.0
+          }
+        };
+
+        const QUIZZES = [
+          {
+            label: "Q1 (Interface)",
+            preset: "interface",
+            q: "A uniform cylinder (\u03c1_b = 900 kg/m\u00b3) floats at the interface of Oil (\u03c1\u2081 = 800 kg/m\u00b3) and Water (\u03c1\u2082 = 1000 kg/m\u00b3). What percentage of its length sits in Water?",
+            opts: ["A) 25%", "B) 50%", "C) 75%", "D) 90%"],
+            ans: 1,
+            exp: "Equilibrium requires \u03c1_b\u00b7L = \u03c1\u2081\u00b7h\u2081 + \u03c1\u2082\u00b7h\u2082, giving h\u2082/L = (\u03c1_b \u2212 \u03c1\u2081)/(\u03c1\u2082 \u2212 \u03c1\u2081) = (900 \u2212 800)/(1000 \u2212 800) = 0.50 (50%)."
+          },
+          {
+            label: "Q2 (Elevator)",
+            preset: "elevator",
+            q: "Now accelerate the entire tank upward at a_y = +5.0 m/s\u00b2. What happens to the cylinder's submerged depth in Water?",
+            opts: [
+              "A) It sinks deeper into Water",
+              "B) It rises higher into Oil",
+              "C) Its depth stays exactly the same, while F_B and pressure increase",
+              "D) Buoyant force drops to zero"
+            ],
+            ans: 2,
+            exp: "Both apparent weight W_eff = \u03c1_b\u00b7V\u00b7g_eff and buoyancy F_B = (\u03c1\u2081h\u2081 + \u03c1\u2082h\u2082)A\u00b7g_eff scale by g_eff = g + a_y, so g_eff cancels out for depth!"
+          },
+          {
+            label: "Q3 (P(y) Graph)",
+            preset: "interface",
+            q: "Look at the Gauge Pressure P(y) vs. Depth graph. Why does the line bend more steeply below the oil\u2013water interface (y = 2.0 m)?",
+            opts: [
+              "A) Gravity g increases at the bottom",
+              "B) Pressure slope dP/dy = \u03c1\u00b7g_eff increases because \u03c1\u2082 > \u03c1\u2081",
+              "C) Atmospheric pressure P\u2080 doubles at the interface",
+              "D) Viscosity increases with depth"
+            ],
+            ans: 1,
+            exp: "Hydrostatic gauge pressure grows linearly with slope dP/dy = \u03c1\u00b7g_eff. Crossing into the denser bottom liquid (\u03c1\u2082 > \u03c1\u2081) creates a sharper slope kink."
+          }
+        ];
+
+        const state = {
+          r1: 800,
+          r2: 1000,
+          rb: 900,
+          L: 1.0,
+          ay: 0.0,
+          quizIdx: 0,
+          wavePhase: 0,
+          rafId: null
+        };
+
+        const els = {
+          canvas: document.getElementById("m3-fluid-canvas"),
+          banner: document.getElementById("m3-preset-banner"),
+          reset: document.getElementById("m3-reset"),
+          slR1: document.getElementById("m3-sl-r1"),
+          slR2: document.getElementById("m3-sl-r2"),
+          slRb: document.getElementById("m3-sl-rb"),
+          slL: document.getElementById("m3-sl-L"),
+          slAy: document.getElementById("m3-sl-ay"),
+          lblR1: document.getElementById("m3-lbl-r1"),
+          lblR2: document.getElementById("m3-lbl-r2"),
+          lblRb: document.getElementById("m3-lbl-rb"),
+          lblL: document.getElementById("m3-lbl-L"),
+          lblAy: document.getElementById("m3-lbl-ay"),
+          valGeff: document.getElementById("m3-val-geff"),
+          valFb: document.getElementById("m3-val-fb"),
+          valW: document.getElementById("m3-val-w"),
+          valN: document.getElementById("m3-val-n"),
+          pill: document.getElementById("m3-regime-pill"),
+          tbody: document.getElementById("m3-tbody"),
+          qTabs: document.getElementById("m3-quiz-tabs"),
+          qText: document.getElementById("m3-quiz-q"),
+          qOpts: document.getElementById("m3-quiz-opts"),
+          qFb: document.getElementById("m3-quiz-fb")
+        };
+
+        function solveFluid() {
+          // Ensure r2 >= r1 physically (if user pushes r1 > r2, auto-align r2 = r1 + 40 in display logic or clamp)
+          const r1 = state.r1;
+          const r2 = Math.max(state.r2, r1);
+          const rb = state.rb;
+          const L = state.L;
+          const geff = Math.max(0.5, G + state.ay);
+
+          let hAir = 0, h1 = 0, h2 = 0, yTop = 0, regime = "", pillCls = "pill-pure";
+          if (rb <= r1) {
+            h1 = L * (rb / r1);
+            hAir = L - h1;
+            h2 = 0;
+            yTop = -hAir;
+            regime = "Floating in Top Liquid";
+            pillCls = "pill-pure";
+          } else if (rb < r2 && r2 > r1) {
+            h2 = L * ((rb - r1) / (r2 - r1));
+            h1 = L - h2;
+            hAir = 0;
+            yTop = H1 - h1;
+            regime = "Straddling Interface";
+            pillCls = "pill-pure";
+          } else {
+            h2 = L;
+            h1 = 0;
+            hAir = 0;
+            yTop = H1 + H2 - L;
+            regime = rb === r2 ? "Neutral in Bottom Liquid" : "Sunk (Bottom Normal N > 0)";
+            pillCls = rb === r2 ? "pill-slide" : "pill-sink";
+          }
+
+          const yBot = yTop + L;
+          const W = rb * AREA * L * geff;
+          const Fb1 = r1 * AREA * h1 * geff;
+          const Fb2 = r2 * AREA * h2 * geff;
+          const Fb = Fb1 + Fb2;
+          const N = Math.max(0, W - Fb);
+
+          const pAt = (y) => {
+            if (y <= 0) return 0;
+            if (y <= H1) return (r1 * geff * y) / 1000; // kPa
+            return (r1 * geff * H1 + r2 * geff * (y - H1)) / 1000;
+          };
+
+          return { r1, r2, rb, L, geff, hAir, h1, h2, yTop, yBot, W, Fb1, Fb2, Fb, N, regime, pillCls, pAt };
+        }
+
+        function renderCanvas(sol) {
+          const { ctx, w, h } = setupHiDPI(els.canvas, 360);
+          ctx.clearRect(0, 0, w, h);
+
+          const splitX = Math.round(w * 0.54);
+          const tankL = 44;
+          const tankW = Math.max(150, splitX - 72);
+          const surfY = 78;
+          const tankH = h - 108;
+          const pxPerM = tankH / (H1 + H2);
+          const ifaceY = surfY + H1 * pxPerM;
+          const botY = surfY + (H1 + H2) * pxPerM;
+
+          // Layer 1 (Top liquid - warm amber/oil tint)
+          ctx.fillStyle = "rgba(251, 191, 36, 0.30)";
+          ctx.fillRect(tankL, surfY, tankW, H1 * pxPerM);
+
+          // Layer 2 (Bottom liquid - crisp cyan/water tint)
+          ctx.fillStyle = "rgba(14, 165, 233, 0.34)";
+          ctx.fillRect(tankL, ifaceY, tankW, H2 * pxPerM);
+
+          // Animated gentle surface & interface waves
+          ctx.strokeStyle = "#d97706";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = 0; x <= tankW; x += 6) {
+            const wy = surfY + Math.sin(x * 0.06 + state.wavePhase) * 1.8;
+            if (x === 0) ctx.moveTo(tankL + x, wy); else ctx.lineTo(tankL + x, wy);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = "#0284c7";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          for (let x = 0; x <= tankW; x += 6) {
+            const wy = ifaceY + Math.sin(x * 0.05 - state.wavePhase * 0.8) * 1.5;
+            if (x === 0) ctx.moveTo(tankL + x, wy); else ctx.lineTo(tankL + x, wy);
+          }
+          ctx.stroke();
+
+          // Tank walls
+          ctx.strokeStyle = "#334155";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(tankL, surfY - 46);
+          ctx.lineTo(tankL, botY);
+          ctx.lineTo(tankL + tankW, botY);
+          ctx.lineTo(tankL + tankW, surfY - 46);
+          ctx.stroke();
+
+          // Liquid labels
+          ctx.font = "600 11px -apple-system, sans-serif";
+          ctx.fillStyle = "#92400e";
+          ctx.fillText("\u03c1\u2081 = " + sol.r1 + " kg/m\u00b3", tankL + 8, surfY + 18);
+          ctx.fillStyle = "#075985";
+          ctx.fillText("\u03c1\u2082 = " + sol.r2 + " kg/m\u00b3", tankL + 8, ifaceY + 18);
+
+          // Cylinder block
+          const cylW = Math.min(72, tankW * 0.34);
+          const cylX = tankL + (tankW - cylW) * 0.52;
+          const cylY = surfY + sol.yTop * pxPerM;
+          const cylH = sol.L * pxPerM;
+
+          const grad = ctx.createLinearGradient(cylX, cylY, cylX + cylW, cylY);
+          grad.addColorStop(0, "#475569");
+          grad.addColorStop(0.5, "#64748b");
+          grad.addColorStop(1, "#334155");
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(cylX, cylY, cylW, cylH, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          // Block density label
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "700 11px -apple-system, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("\u03c1_b=" + sol.rb, cylX + cylW * 0.5, cylY + cylH * 0.5 + 4);
+          ctx.textAlign = "left";
+
+          // Force vectors on cylinder
+          const midX = cylX + cylW * 0.5;
+          const midY = cylY + cylH * 0.5;
+          const maxF = Math.max(sol.W, sol.Fb, 500);
+          const fLen = (f) => Math.min(58, (f / maxF) * 52);
+
+          drawArrow(ctx, midX + cylW * 0.62, midY, midX + cylW * 0.62, midY + fLen(sol.W), "#d97706", 2.5, "W_eff", { x: 5, y: 4 });
+          drawArrow(ctx, midX - cylW * 0.62, midY, midX - cylW * 0.62, midY - fLen(sol.Fb), "#059669", 2.5, "F_B", { x: -24, y: -4 });
+          if (sol.N > 1) {
+            drawArrow(ctx, midX, botY, midX, botY - Math.max(18, fLen(sol.N)), "#dc2626", 2.6, "N", { x: 8, y: 0 });
+          }
+
+          // Elevator acceleration indicator
+          if (Math.abs(state.ay) > 0.05) {
+            const ex = tankL - 22;
+            const ey = (surfY + botY) * 0.5;
+            const dir = state.ay > 0 ? -1 : 1;
+            drawArrow(ctx, ex, ey - dir * 20, ex, ey + dir * 24, "#2563eb", 2.6, "a_y", { x: -12, y: dir < 0 ? -8 : 14 });
+          }
+
+          // ================= RIGHT SIDE: DEPTH VS GAUGE PRESSURE GRAPH =================
+          const gL = splitX + 26;
+          const gW = Math.max(140, w - gL - 24);
+          const pMax = Math.max(50, Math.ceil((sol.pAt(H1 + H2) * 1.15) / 10) * 10);
+
+          const xP = (p) => gL + (p / pMax) * gW;
+          const yD = (y) => surfY + y * pxPerM;
+
+          // Graph axes
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(gL, surfY);
+          ctx.lineTo(gL + gW, surfY);
+          ctx.moveTo(gL, surfY);
+          ctx.lineTo(gL, botY);
+          ctx.stroke();
+
+          // Interface dashed guide across graph
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = "rgba(2, 132, 199, 0.45)";
+          ctx.beginPath();
+          ctx.moveTo(gL, ifaceY);
+          ctx.lineTo(gL + gW, ifaceY);
+          ctx.stroke();
+          ctx.restore();
+
+          // P(y) piecewise linear curve
+          const pIface = sol.pAt(H1);
+          const pBotTank = sol.pAt(H1 + H2);
+          ctx.strokeStyle = "#2563eb";
+          ctx.lineWidth = 2.8;
+          ctx.beginPath();
+          ctx.moveTo(xP(0), yD(0));
+          ctx.lineTo(xP(pIface), yD(H1));
+          ctx.lineTo(xP(pBotTank), yD(H1 + H2));
+          ctx.stroke();
+
+          // Kink point at interface
+          ctx.fillStyle = "#0284c7";
+          ctx.beginPath();
+          ctx.arc(xP(pIface), yD(H1), 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Marker for cylinder bottom pressure
+          const pCylBot = sol.pAt(sol.yBot);
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath();
+          ctx.arc(xP(pCylBot), yD(sol.yBot), 5, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Graph labels
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "700 11.5px -apple-system, sans-serif";
+          ctx.fillText("Gauge Pressure P (kPa) \u2192", gL, surfY - 12);
+          ctx.fillStyle = "#475569";
+          ctx.font = "600 10.5px -apple-system, sans-serif";
+          ctx.fillText("0", gL - 12, surfY + 4);
+          ctx.fillText("2m", gL - 20, ifaceY + 4);
+          ctx.fillText("4m", gL - 20, botY + 4);
+          ctx.fillText(pMax + " kPa", gL + gW - 38, surfY - 12);
+
+          ctx.fillStyle = "#0284c7";
+          ctx.fillText("Kink: " + pIface.toFixed(1) + " kPa", Math.min(gL + gW - 88, xP(pIface) + 8), ifaceY - 6);
+          ctx.fillStyle = "#dc2626";
+          ctx.fillText("Block base: " + pCylBot.toFixed(1) + " kPa", Math.min(gL + gW - 110, xP(pCylBot) + 8), Math.min(botY - 8, yD(sol.yBot) + 14));
+        }
+
+        function render() {
+          if (state.r2 < state.r1) {
+            state.r2 = state.r1;
+            els.slR2.value = state.r2;
+          }
+          const sol = solveFluid();
+
+          els.lblR1.textContent = sol.r1 + " kg/m\u00b3";
+          els.lblR2.textContent = sol.r2 + " kg/m\u00b3";
+          els.lblRb.textContent = sol.rb + " kg/m\u00b3";
+          els.lblL.textContent = sol.L.toFixed(2) + " m";
+          els.lblAy.textContent = (state.ay >= 0 ? "+" : "") + state.ay.toFixed(1) + " m/s\u00b2";
+
+          els.valGeff.textContent = sol.geff.toFixed(2) + " m/s\u00b2";
+          els.valFb.textContent = sol.Fb.toFixed(0) + " N";
+          els.valW.textContent = sol.W.toFixed(0) + " N";
+          els.valN.textContent = sol.N.toFixed(0) + " N";
+
+          els.pill.textContent = sol.regime;
+          els.pill.className = "pill-status " + sol.pillCls;
+
+          const pct = (x) => ((x / sol.L) * 100).toFixed(1) + "%";
+          els.tbody.innerHTML =
+            "<tr><td><strong>Above Surface (Air)</strong></td><td>" + sol.hAir.toFixed(2) + " m</td><td>" + pct(sol.hAir) + "</td><td>0 N</td><td>0.0 kPa</td></tr>" +
+            '<tr><td style="color:#b45309;font-weight:700">Layer 1 (Top Liquid)</td><td>' + sol.h1.toFixed(2) + " m</td><td>" + pct(sol.h1) + "</td><td>" + sol.Fb1.toFixed(0) + " N</td><td>" + sol.pAt(H1).toFixed(1) + " kPa</td></tr>" +
+            '<tr><td style="color:#0369a1;font-weight:700">Layer 2 (Bottom Liquid)</td><td>' + sol.h2.toFixed(2) + " m</td><td>" + pct(sol.h2) + "</td><td>" + sol.Fb2.toFixed(0) + " N</td><td>" + sol.pAt(H1 + H2).toFixed(1) + " kPa</td></tr>";
+
+          renderCanvas(sol);
+        }
+
+        function startWave() {
+          if (state.rafId) return;
+          function tick() {
+            state.wavePhase += 0.04;
+            renderCanvas(solveFluid());
+            state.rafId = requestAnimationFrame(tick);
+          }
+          state.rafId = requestAnimationFrame(tick);
+        }
+
+        function pause() {
+          if (state.rafId) { cancelAnimationFrame(state.rafId); state.rafId = null; }
+        }
+
+        function applyPreset(key) {
+          const p = PRESETS[key];
+          if (!p) return;
+          state.r1 = p.r1;
+          state.r2 = p.r2;
+          state.rb = p.rb;
+          state.L = p.L;
+          state.ay = p.ay;
+          els.slR1.value = p.r1;
+          els.slR2.value = p.r2;
+          els.slRb.value = p.rb;
+          els.slL.value = p.L;
+          els.slAy.value = p.ay;
+          els.banner.textContent = p.banner;
+          document.querySelectorAll("[data-m3-preset]").forEach((b) => b.classList.toggle("active", b.dataset.m3Preset === key));
+          render();
+        }
+
+        function renderQuiz() {
+          els.qTabs.innerHTML = "";
+          QUIZZES.forEach((item, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quiz-tab" + (idx === state.quizIdx ? " active" : "");
+            btn.textContent = item.label;
+            btn.addEventListener("click", () => {
+              state.quizIdx = idx;
+              applyPreset(item.preset);
+              renderQuiz();
+            });
+            els.qTabs.appendChild(btn);
+          });
+          const cur = QUIZZES[state.quizIdx];
+          els.qText.textContent = cur.q;
+          els.qOpts.innerHTML = "";
+          els.qFb.className = "quiz-fb";
+          els.qFb.textContent = "";
+          cur.opts.forEach((opt, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "quiz-opt";
+            b.textContent = opt;
+            b.addEventListener("click", () => {
+              const all = els.qOpts.querySelectorAll(".quiz-opt");
+              all.forEach((el, i) => {
+                el.classList.remove("correct", "wrong");
+                if (i === cur.ans) el.classList.add("correct");
+                else if (i === idx) el.classList.add("wrong");
+              });
+              els.qFb.className = "quiz-fb show " + (idx === cur.ans ? "ok" : "no");
+              els.qFb.textContent = (idx === cur.ans ? "Correct! " : "Not quite — ") + cur.exp;
+            });
+            els.qOpts.appendChild(b);
+          });
+        }
+
+        els.reset.addEventListener("click", () => applyPreset("interface"));
+        document.querySelectorAll("[data-m3-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyPreset(btn.dataset.m3Preset));
+        });
+        els.slR1.addEventListener("input", () => { state.r1 = parseInt(els.slR1.value, 10); render(); });
+        els.slR2.addEventListener("input", () => { state.r2 = parseInt(els.slR2.value, 10); render(); });
+        els.slRb.addEventListener("input", () => { state.rb = parseInt(els.slRb.value, 10); render(); });
+        els.slL.addEventListener("input", () => { state.L = parseFloat(els.slL.value); render(); });
+        els.slAy.addEventListener("input", () => { state.ay = parseFloat(els.slAy.value); render(); });
+
+        renderQuiz();
+        render();
+
+        return { pause, render, startWave };
+      })();
+
+      /* ===================================================================== */
+      /* MODULE SWITCHER & HASH ROUTING                                        */
+      /* ===================================================================== */
+      let activeMod = "m1";
+
+      function switchModule(modId, updateHash) {
+        if (!["m1", "m2", "m3"].includes(modId)) modId = "m1";
+        activeMod = modId;
+
+        Mod1.pause();
+        Mod2.pause();
+        Mod3.pause();
+
+        document.querySelectorAll(".mod-card").forEach((card) => {
+          card.classList.toggle("active", card.dataset.module === modId);
+        });
+        document.querySelectorAll(".sim-panel").forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "panel-" + modId);
+        });
+
+        if (updateHash) {
+          try { history.replaceState(null, "", "#" + modId); } catch (e) {}
+        }
+
+        requestAnimationFrame(() => {
+          if (modId === "m1") Mod1.render();
+          else if (modId === "m2") Mod2.render();
+          else if (modId === "m3") { Mod3.render(); Mod3.startWave(); }
+        });
+      }
+
+      document.querySelectorAll(".mod-card").forEach((card) => {
+        card.addEventListener("click", () => switchModule(card.dataset.module, true));
+      });
+
+      window.addEventListener("hashchange", () => {
+        const h = (location.hash || "").replace("#", "");
+        if (["m1", "m2", "m3"].includes(h)) switchModule(h, false);
+      });
+
+      window.addEventListener("resize", () => {
+        if (activeMod === "m1") Mod1.render();
+        else if (activeMod === "m2") Mod2.render();
+        else if (activeMod === "m3") Mod3.render();
+      });
+
+      window.addEventListener("load", () => {
+        HeroBg.start();
+        const initial = (location.hash || "").replace("#", "");
+        switchModule(["m1", "m2", "m3"].includes(initial) ? initial : "m1", false);
+      });
+    })();
+  </script>
+</body>
+</html>
