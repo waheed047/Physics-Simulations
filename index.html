@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,38 +7,53 @@
   <title>PhysicsLab — Interactive JEE &amp; NEET Physics Simulations</title>
   <style>
     :root {
-      --bg: #eef2f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
+      --bg: #050b18;
+      --surface: rgba(13, 23, 44, 0.84);
+      --surface-alt: rgba(18, 32, 60, 0.82);
       --navy: #071126;
       --navy-mid: #0f1e3f;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #dbe3f0;
-      --primary: #2563eb;
-      --primary-soft: #eff6ff;
-      --cyan: #06b6d4;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --red: #dc2626;
-      --red-soft: #fef2f2;
-      --violet: #7c3aed;
-      --violet-soft: #f5f3ff;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(56, 189, 248, 0.22);
+      --primary: #38bdf8;
+      --primary-deep: #0284c7;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --red: #fb7185;
+      --red-soft: rgba(244, 63, 94, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.18);
       --radius: 14px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.55);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    button, input, select { font-family: inherit; }
+    sub, sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+      font-weight: 600;
+    }
+    sub { bottom: -0.24em; }
+    sup { top: -0.45em; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
       background-image:
-        linear-gradient(rgba(37, 99, 235, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
-      background-size: 28px 28px;
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 78%, rgba(129, 140, 248, 0.16) 0%, transparent 44%),
+        radial-gradient(circle at 50% 50%, rgba(14, 116, 144, 0.08) 0%, transparent 60%),
+        linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.45;
       min-height: 100vh;
@@ -262,6 +278,7 @@
       padding: 14px 18px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -277,7 +294,7 @@
     }
 
     .badge {
-      background: var(--primary);
+      background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -319,8 +336,8 @@
       transition: all 0.15s ease;
     }
 
-    .preset-btn:hover { background: var(--primary-soft); border-color: #93c5fd; }
-    .preset-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .preset-btn:hover { background: var(--primary-soft); border-color: #38bdf8; color: #e0f2fe; }
+    .preset-btn.active { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.35); }
 
     .layout-grid {
       display: grid;
@@ -345,6 +362,7 @@
       border-radius: var(--radius);
       padding: 16px 18px;
       box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
     }
 
     .card-head {
@@ -371,10 +389,15 @@
     .canvas-box {
       width: 100%;
       border-radius: 11px;
-      border: 1px solid var(--border);
-      background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background:
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        radial-gradient(circle at 50% 40%, #0f1f3d 0%, #060d1f 100%);
+      background-size: 24px 24px, 24px 24px, 100% 100%;
       overflow: hidden;
       position: relative;
+      box-shadow: inset 0 0 28px rgba(2, 6, 23, 0.65);
     }
 
     .canvas-box canvas {
@@ -403,9 +426,9 @@
       transition: all 0.15s ease;
     }
 
-    .btn:hover { background: var(--surface-alt); border-color: #94a3b8; }
-    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .btn.primary:hover { background: #1d4ed8; }
+    .btn:hover { background: rgba(56, 189, 248, 0.14); border-color: #38bdf8; }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); color: #fff; border-color: #38bdf8; box-shadow: 0 0 14px rgba(56, 189, 248, 0.3); }
+    .btn.primary:hover { background: linear-gradient(135deg, #0369a1, #1d4ed8); }
 
     .speed-group {
       display: inline-flex;
@@ -425,7 +448,7 @@
       cursor: pointer;
     }
 
-    .speed-btn.active { background: var(--primary); color: #fff; }
+    .speed-btn.active { background: #0284c7; color: #fff; }
 
     .slider-group { margin-bottom: 12px; }
 
@@ -455,7 +478,7 @@
       padding: 8px 10px;
       border-radius: 9px;
       border: 1px solid var(--border);
-      background: var(--surface-alt);
+      background: #0b162e;
       font-size: 12.5px;
       font-weight: 600;
       color: var(--text);
@@ -492,9 +515,9 @@
     }
 
     .formula-box {
-      background: #0b1426;
+      background: rgba(4, 9, 20, 0.88);
       color: #e2e8f0;
-      border: 1px solid #1e293b;
+      border: 1px solid rgba(56, 189, 248, 0.25);
       border-radius: 10px;
       padding: 11px 13px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -578,7 +601,7 @@
     .bar-track {
       width: 100%;
       height: 12px;
-      background: #e2e8f0;
+      background: rgba(30, 41, 59, 0.9);
       border-radius: 999px;
       overflow: hidden;
       display: flex;
@@ -645,7 +668,7 @@
       cursor: pointer;
     }
 
-    .quiz-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .quiz-tab.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
 
     .quiz-q {
       font-size: 13px;
@@ -674,8 +697,8 @@
     }
 
     .quiz-opt:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: #065f46; font-weight: 600; }
-    .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: #991b1b; }
+    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: #a7f3d0; font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--red); background: var(--red-soft); color: #fecdd3; }
 
     .quiz-fb {
       margin-top: 10px;
@@ -686,8 +709,8 @@
     }
 
     .quiz-fb.show { display: block; }
-    .quiz-fb.ok { background: var(--emerald-soft); color: #065f46; border: 1px solid #a7f3d0; }
-    .quiz-fb.no { background: var(--amber-soft); color: #92400e; border: 1px solid #fde68a; }
+    .quiz-fb.ok { background: var(--emerald-soft); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .quiz-fb.no { background: var(--amber-soft); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.45); }
 
     .footer-bar {
       max-width: 1300px;
@@ -724,9 +747,9 @@
           </div>
         </div>
         <div class="hero-badges">
-          <span class="formula-chip">a_net = &radic;(a_t&sup2; + a_c&sup2;)</span>
+          <span class="formula-chip">a<sub>net</sub> = &radic;(a<sub>t</sub><sup>2</sup> + a<sub>c</sub><sup>2</sup>)</span>
           <span class="formula-chip">a = g&middot;sin&theta; / (1 + k)</span>
-          <span class="formula-chip">P = P&#8320; + &rho;g_eff&middot;h</span>
+          <span class="formula-chip">P = P<sub>0</sub> + &rho;g<sub>eff</sub>h</span>
         </div>
       </div>
 
@@ -745,7 +768,7 @@
           <div class="mod-meta">
             <div class="mod-num"><span>Module 01</span><span class="mod-active-dot">Active</span></div>
             <div class="mod-name">Rotational Kinematics</div>
-            <div class="mod-desc">Rigid Body &middot; a_t vs a_c Vectors &middot; Revs</div>
+            <div class="mod-desc">Rigid Body &middot; a<sub>t</sub> vs a<sub>c</sub> Vectors &middot; Revs</div>
           </div>
         </button>
 
@@ -760,7 +783,7 @@
           <div class="mod-meta">
             <div class="mod-num"><span>Module 02</span><span class="mod-active-dot">Active</span></div>
             <div class="mod-name">Rolling Motion &amp; Friction</div>
-            <div class="mod-desc">Incline Race &middot; &mu;_min Slipping &middot; Energy</div>
+            <div class="mod-desc">Incline Race &middot; &mu;<sub>min</sub> Slipping &middot; Energy</div>
           </div>
         </button>
 
@@ -776,7 +799,7 @@
           <div class="mod-meta">
             <div class="mod-num"><span>Module 03</span><span class="mod-active-dot">Active</span></div>
             <div class="mod-name">Fluid Statics &amp; Buoyancy</div>
-            <div class="mod-desc">Layered Liquids &middot; Elevator g_eff &middot; P(y)</div>
+            <div class="mod-desc">Layered Liquids &middot; Elevator g<sub>eff</sub> &middot; P(y)</div>
           </div>
         </button>
       </nav>
@@ -793,7 +816,7 @@
           <span class="badge">Module 1</span>
           <div>
             <h2>Rotational Kinematics &amp; Rigid Body Explorer</h2>
-            <div class="sim-sub">Explore &omega;&#8320;, &alpha;, radius r, tangential vs. centripetal acceleration vectors, and &omega;(t) graphs</div>
+            <div class="sim-sub">Explore &omega;<sub>0</sub>, &alpha;, radius r, tangential vs. centripetal acceleration vectors, and &omega;(t) graphs</div>
           </div>
         </div>
         <div class="preset-row">
@@ -823,11 +846,11 @@
                 <div class="stat-value" id="m1-val-revs">0.00 rev</div>
               </div>
               <div class="stat-tile">
-                <div class="stat-label">Tangential (a_t = r&alpha;)</div>
+                <div class="stat-label">Tangential (a<sub>t</sub> = r&alpha;)</div>
                 <div class="stat-value emerald" id="m1-val-at">-1.26 m/s&sup2;</div>
               </div>
               <div class="stat-tile">
-                <div class="stat-label">Centripetal (a_c = r&omega;&sup2;)</div>
+                <div class="stat-label">Centripetal (a<sub>c</sub> = r&omega;<sup>2</sup>)</div>
                 <div class="stat-value red" id="m1-val-ac">157.9 m/s&sup2;</div>
               </div>
             </div>
@@ -836,7 +859,7 @@
           <div class="card">
             <div class="card-head">
               <div class="card-title">Live &omega;(t) Graph &amp; Net Acceleration Readout</div>
-              <div class="card-tag" id="m1-net-tag">a_net = 157.9 m/s&sup2; &middot; &phi; = 0.5&deg;</div>
+              <div class="card-tag" id="m1-net-tag">a<sub>net</sub> = 157.9 m/s<sup>2</sup> &middot; &phi; = 0.5&deg;</div>
             </div>
             <div class="canvas-box">
               <canvas id="m1-graph-canvas" height="175"></canvas>
@@ -863,7 +886,7 @@
             </div>
 
             <div class="slider-group">
-              <div class="slider-label"><span>Initial Angular Velocity (&omega;&#8320;)</span><span class="slider-val" id="m1-lbl-w0">12.57 rad/s</span></div>
+              <div class="slider-label"><span>Initial Angular Velocity (&omega;<sub>0</sub>)</span><span class="slider-val" id="m1-lbl-w0">12.57 rad/s</span></div>
               <input type="range" id="m1-sl-w0" min="-15" max="15" step="0.01" value="12.57" />
             </div>
 
@@ -878,17 +901,17 @@
             </div>
 
             <div class="toggle-row">
-              <label class="toggle-pill"><input type="checkbox" id="m1-chk-v" checked /> Velocity v</label>
-              <label class="toggle-pill"><input type="checkbox" id="m1-chk-at" checked /> a_t (r&alpha;)</label>
-              <label class="toggle-pill"><input type="checkbox" id="m1-chk-ac" checked /> a_c (r&omega;&sup2;)</label>
-              <label class="toggle-pill"><input type="checkbox" id="m1-chk-anet" checked /> a_net</label>
-              <label class="toggle-pill"><input type="checkbox" id="m1-chk-stop" checked /> Auto-stop at &omega;=0</label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-v" checked /><span>Velocity v</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-at" checked /><span>a<sub>t</sub> (r&alpha;)</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-ac" checked /><span>a<sub>c</sub> (r&omega;<sup>2</sup>)</span></label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-anet" checked /><span>a<sub>net</sub></span></label>
+              <label class="toggle-pill"><input type="checkbox" id="m1-chk-stop" checked /><span>Auto-stop at &omega; = 0</span></label>
             </div>
 
             <div class="formula-box">
-              <div><span class="hl">&omega;(t)</span> = &omega;&#8320; + &alpha;t &nbsp;|&nbsp; <span class="hl">&theta;(t)</span> = &omega;&#8320;t + &frac12;&alpha;t&sup2;</div>
-              <div><span class="em">a_t = r&alpha;</span> (tangent) &nbsp;|&nbsp; <span class="am">a_c = r&omega;&sup2;</span> (radial inward)</div>
-              <div>tan &phi; = |a_t / a_c| = |&alpha;| / &omega;&sup2; (independent of r!)</div>
+              <div><span class="hl">&omega;(t)</span> = &omega;<sub>0</sub> + &alpha;t &nbsp;|&nbsp; <span class="hl">&theta;(t)</span> = &omega;<sub>0</sub>t + &frac12;&alpha;t<sup>2</sup></div>
+              <div><span class="em">a<sub>t</sub> = r&alpha;</span> (tangent) &nbsp;|&nbsp; <span class="am">a<sub>c</sub> = r&omega;<sup>2</sup></span> (radial inward)</div>
+              <div>tan &phi; = |a<sub>t</sub> / a<sub>c</sub>| = |&alpha;| / &omega;<sup>2</sup> (independent of r!)</div>
             </div>
           </div>
 
@@ -941,22 +964,22 @@
               <div class="card-title">Live Energy Split (% of Initial Potential Energy mgh)</div>
               <div class="energy-legend">
                 <span><span class="dot" style="background:#64748b"></span>PE (U)</span>
-                <span><span class="dot" style="background:#2563eb"></span>K_trans</span>
-                <span><span class="dot" style="background:#059669"></span>K_rot</span>
-                <span><span class="dot" style="background:#d97706"></span>Slip Heat</span>
+                <span><span class="dot" style="background:#38bdf8"></span>K<sub>trans</sub></span>
+                <span><span class="dot" style="background:#34d399"></span>K<sub>rot</sub></span>
+                <span><span class="dot" style="background:#fbbf24"></span>Slip Heat</span>
               </div>
             </div>
             <div class="energy-row">
               <div class="energy-meta">
-                <span style="color:#2563eb" id="m2-en-lbl-a">Body A &mdash; Solid Sphere</span>
-                <span id="m2-en-txt-a">U: 100% | K_t: 0% | K_r: 0%</span>
+                <span style="color:#38bdf8" id="m2-en-lbl-a">Body A &mdash; Solid Sphere</span>
+                <span id="m2-en-txt-a">U: 100% | K<sub>t</sub>: 0% | K<sub>r</sub>: 0%</span>
               </div>
               <div class="bar-track" id="m2-bar-a"></div>
             </div>
             <div class="energy-row">
               <div class="energy-meta">
-                <span style="color:#dc2626" id="m2-en-lbl-b">Body B &mdash; Hollow Ring</span>
-                <span id="m2-en-txt-b">U: 100% | K_t: 0% | K_r: 0%</span>
+                <span style="color:#fb7185" id="m2-en-lbl-b">Body B &mdash; Hollow Ring</span>
+                <span id="m2-en-txt-b">U: 100% | K<sub>t</sub>: 0% | K<sub>r</sub>: 0%</span>
               </div>
               <div class="bar-track" id="m2-bar-b"></div>
             </div>
@@ -969,10 +992,10 @@
                   <tr>
                     <th>Body (I = k&middot;mR&sup2;)</th>
                     <th>Regime</th>
-                    <th>&mu;_min</th>
+                    <th>&mu;<sub>min</sub></th>
                     <th>Accel (a)</th>
                     <th>Speed (v)</th>
-                    <th>K_rot / K_trans</th>
+                    <th>K<sub>rot</sub> / K<sub>trans</sub></th>
                     <th>Finish Time</th>
                   </tr>
                 </thead>
@@ -1002,7 +1025,7 @@
 
             <div class="two-col">
               <div>
-                <div class="slider-label"><span style="color:#2563eb">&#9632; Body A (Upper)</span></div>
+                <div class="slider-label"><span style="color:#38bdf8">&#9632; Body A (Upper)</span></div>
                 <select class="sel-input" id="m2-sel-a">
                   <option value="solid_sphere" selected>Solid Sphere (k = 2/5)</option>
                   <option value="solid_cyl">Solid Disc (k = 1/2)</option>
@@ -1011,7 +1034,7 @@
                 </select>
               </div>
               <div>
-                <div class="slider-label"><span style="color:#dc2626">&#9632; Body B (Lower)</span></div>
+                <div class="slider-label"><span style="color:#fb7185">&#9632; Body B (Lower)</span></div>
                 <select class="sel-input" id="m2-sel-b">
                   <option value="solid_sphere">Solid Sphere (k = 2/5)</option>
                   <option value="solid_cyl">Solid Disc (k = 1/2)</option>
@@ -1027,7 +1050,7 @@
             </div>
 
             <div class="slider-group">
-              <div class="slider-label"><span>Friction Coefficient (&mu; = &mu;_s = &mu;_k)</span><span class="slider-val" id="m2-lbl-mu">0.40</span></div>
+              <div class="slider-label"><span>Friction Coefficient (&mu; = &mu;<sub>s</sub> = &mu;<sub>k</sub>)</span><span class="slider-val" id="m2-lbl-mu">0.40</span></div>
               <input type="range" id="m2-sl-mu" min="0" max="0.80" step="0.01" value="0.40" />
             </div>
 
@@ -1060,12 +1083,12 @@
           <span class="badge emerald">Module 3</span>
           <div>
             <h2>Fluid Statics, Buoyancy &amp; Layered Liquids</h2>
-            <div class="sim-sub">Two immiscible liquids, floating/straddling cylinder, accelerating elevator frame (g_eff), and live P(y) graph</div>
+            <div class="sim-sub">Two immiscible liquids, floating/straddling cylinder, accelerating elevator frame (g<sub>eff</sub>), and live P(y) graph</div>
           </div>
         </div>
         <div class="preset-row">
           <button type="button" class="preset-btn active" data-m3-preset="interface">JEE Main: Oil + Water Float</button>
-          <button type="button" class="preset-btn" data-m3-preset="elevator">Elevator Trap (a_y = +5 m/s&sup2;)</button>
+          <button type="button" class="preset-btn" data-m3-preset="elevator">Elevator Trap (a<sub>y</sub> = +5 m/s<sup>2</sup>)</button>
           <button type="button" class="preset-btn" data-m3-preset="sunk">JEE Adv: Sunk Normal Force</button>
         </div>
       </div>
@@ -1082,15 +1105,15 @@
             </div>
             <div style="margin-top:12px;" class="telemetry-grid">
               <div class="stat-tile">
-                <div class="stat-label">Effective Gravity (g_eff)</div>
+                <div class="stat-label">Effective Gravity (g<sub>eff</sub>)</div>
                 <div class="stat-value blue" id="m3-val-geff">9.80 m/s&sup2;</div>
               </div>
               <div class="stat-tile">
-                <div class="stat-label">Total Buoyancy (F_B)</div>
+                <div class="stat-label">Total Buoyancy (F<sub>B</sub>)</div>
                 <div class="stat-value emerald" id="m3-val-fb">1764 N</div>
               </div>
               <div class="stat-tile">
-                <div class="stat-label">Apparent Weight (W_eff)</div>
+                <div class="stat-label">Apparent Weight (W<sub>eff</sub>)</div>
                 <div class="stat-value amber" id="m3-val-w">1764 N</div>
               </div>
               <div class="stat-tile">
@@ -1130,17 +1153,17 @@
             </div>
 
             <div class="slider-group">
-              <div class="slider-label"><span>Top Liquid Density (&rho;&#8321;, Layer 1)</span><span class="slider-val" id="m3-lbl-r1">800 kg/m&sup3;</span></div>
+              <div class="slider-label"><span>Top Liquid Density (&rho;<sub>1</sub>, Layer 1)</span><span class="slider-val" id="m3-lbl-r1">800 kg/m&sup3;</span></div>
               <input type="range" id="m3-sl-r1" min="500" max="1400" step="20" value="800" />
             </div>
 
             <div class="slider-group">
-              <div class="slider-label"><span>Bottom Liquid Density (&rho;&#8322;, Layer 2)</span><span class="slider-val" id="m3-lbl-r2">1000 kg/m&sup3;</span></div>
+              <div class="slider-label"><span>Bottom Liquid Density (&rho;<sub>2</sub>, Layer 2)</span><span class="slider-val" id="m3-lbl-r2">1000 kg/m&sup3;</span></div>
               <input type="range" id="m3-sl-r2" min="800" max="2600" step="20" value="1000" />
             </div>
 
             <div class="slider-group">
-              <div class="slider-label"><span>Cylinder Density (&rho;_b)</span><span class="slider-val" id="m3-lbl-rb">900 kg/m&sup3;</span></div>
+              <div class="slider-label"><span>Cylinder Density (&rho;<sub>b</sub>)</span><span class="slider-val" id="m3-lbl-rb">900 kg/m&sup3;</span></div>
               <input type="range" id="m3-sl-rb" min="400" max="2400" step="20" value="900" />
             </div>
 
@@ -1150,14 +1173,14 @@
             </div>
 
             <div class="slider-group">
-              <div class="slider-label"><span>Elevator Vertical Acceleration (a_y)</span><span class="slider-val" id="m3-lbl-ay">0.0 m/s&sup2;</span></div>
+              <div class="slider-label"><span>Elevator Vertical Acceleration (a<sub>y</sub>)</span><span class="slider-val" id="m3-lbl-ay">0.0 m/s&sup2;</span></div>
               <input type="range" id="m3-sl-ay" min="-6.0" max="10.0" step="0.5" value="0.0" />
             </div>
 
             <div class="formula-box">
-              <div><span class="hl">g_eff = g + a_y</span> &nbsp;|&nbsp; <span class="hl">dP/dy = &rho;&middot;g_eff</span></div>
-              <div>Interface float: <span class="em">h&#8322;/L = (&rho;_b &minus; &rho;&#8321;) / (&rho;&#8322; &minus; &rho;&#8321;)</span></div>
-              <div>Equilibrium: <span class="am">F_B + N = &rho;_b&middot;A&middot;L&middot;g_eff</span> (depth is a_y-invariant!)</div>
+              <div><span class="hl">g<sub>eff</sub> = g + a<sub>y</sub></span> &nbsp;|&nbsp; <span class="hl">dP/dy = &rho;&middot;g<sub>eff</sub></span></div>
+              <div>Interface float: <span class="em">h<sub>2</sub>/L = (&rho;<sub>b</sub> &minus; &rho;<sub>1</sub>) / (&rho;<sub>2</sub> &minus; &rho;<sub>1</sub>)</span></div>
+              <div>Equilibrium: <span class="am">F<sub>B</sub> + N = &rho;<sub>b</sub>&middot;A&middot;L&middot;g<sub>eff</sub></span> (depth is a<sub>y</sub>-invariant!)</div>
             </div>
           </div>
 
@@ -1184,6 +1207,14 @@
     (function () {
       "use strict";
 
+      function fmtMath(str) {
+        return String(str)
+          .replace(/\u2080/g, "<sub>0</sub>")
+          .replace(/\u2081/g, "<sub>1</sub>")
+          .replace(/\u2082/g, "<sub>2</sub>")
+          .replace(/([A-Za-z\u0370-\u03ff])_([A-Za-z0-9]+)/g, "$1<sub>$2</sub>");
+      }
+
       function setupHiDPI(canvas, logicalHeight) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const w = Math.max(300, canvas.parentElement.clientWidth || 600);
@@ -1196,6 +1227,42 @@
         const ctx = canvas.getContext("2d");
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         return { ctx, w, h };
+      }
+
+      function drawSubText(ctx, text, x, y, size, weight, align) {
+        const fontBase = (weight || "700") + " " + size + "px -apple-system, BlinkMacSystemFont, sans-serif";
+        const fontSub = (weight || "700") + " " + Math.max(8.5, size * 0.72).toFixed(1) + "px -apple-system, BlinkMacSystemFont, sans-serif";
+        const tokens = [];
+        let i = 0;
+        while (i < text.length) {
+          const idx = text.indexOf("_", i);
+          if (idx === -1) {
+            tokens.push({ t: text.slice(i), sub: false });
+            break;
+          }
+          if (idx > i) tokens.push({ t: text.slice(i, idx), sub: false });
+          let j = idx + 1;
+          while (j < text.length && /[A-Za-z0-9]/.test(text[j])) j++;
+          tokens.push({ t: text.slice(idx + 1, j), sub: true });
+          i = j;
+        }
+        let totalW = 0;
+        tokens.forEach((tk) => {
+          ctx.font = tk.sub ? fontSub : fontBase;
+          tk.w = ctx.measureText(tk.t).width;
+          totalW += tk.w;
+        });
+        let cx = x;
+        if (align === "center") cx -= totalW * 0.5;
+        else if (align === "right") cx -= totalW;
+        const prevAlign = ctx.textAlign;
+        ctx.textAlign = "left";
+        tokens.forEach((tk) => {
+          ctx.font = tk.sub ? fontSub : fontBase;
+          ctx.fillText(tk.t, cx, tk.sub ? y + size * 0.28 : y);
+          cx += tk.w;
+        });
+        ctx.textAlign = prevAlign;
       }
 
       function drawArrow(ctx, x1, y1, x2, y2, color, width, label, labelOffset) {
@@ -1223,10 +1290,9 @@
         ctx.fill();
 
         if (label) {
-          ctx.font = "700 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
           const ox = (labelOffset && labelOffset.x) || 8;
           const oy = (labelOffset && labelOffset.y) || -6;
-          ctx.fillText(label, x2 + ox, y2 + oy);
+          drawSubText(ctx, label, x2 + ox, y2 + oy, 12, "700");
         }
         ctx.restore();
       }
@@ -1320,14 +1386,14 @@
             stopAtZero: true
           },
           cylinder: {
-            name: "In-Class Practice: Solid cylinder, \u03c9\u2080 = 0, \u03b1 = 4.0 rad/s\u00b2",
+            name: "In-Class Practice: Solid cylinder, &omega;<sub>0</sub> = 0, &alpha; = 4.0 rad/s<sup>2</sup>",
             omega0: 0,
             alpha: 4.0,
             r: 1.0,
             stopAtZero: false
           },
           reversal: {
-            name: "Multi-Concept Reversal: \u03c9\u2080 = 10 rad/s, \u03b1 = -2.5 rad/s\u00b2",
+            name: "Multi-Concept Reversal: &omega;<sub>0</sub> = 10 rad/s, &alpha; = &minus;2.5 rad/s<sup>2</sup>",
             omega0: 10.0,
             alpha: -2.5,
             r: 1.0,
@@ -1489,17 +1555,17 @@
           ctx.beginPath();
           ctx.arc(cx, cy, discR, 0, TWO_PI);
           const grad = ctx.createRadialGradient(cx - discR * 0.25, cy - discR * 0.25, 10, cx, cy, discR);
-          grad.addColorStop(0, "#eff6ff");
-          grad.addColorStop(0.75, "#dbeafe");
-          grad.addColorStop(1, "#bfdbfe");
+          grad.addColorStop(0, "rgba(56, 189, 248, 0.26)");
+          grad.addColorStop(0.75, "rgba(37, 99, 235, 0.18)");
+          grad.addColorStop(1, "rgba(15, 23, 42, 0.65)");
           ctx.fillStyle = grad;
           ctx.fill();
           ctx.lineWidth = 2.5;
-          ctx.strokeStyle = "#2563eb";
+          ctx.strokeStyle = "#38bdf8";
           ctx.stroke();
 
           // Spokes
-          ctx.strokeStyle = "rgba(37, 99, 235, 0.22)";
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
           ctx.lineWidth = 1.4;
           for (let i = 0; i < 8; i++) {
             const ang = -state.theta + (i * Math.PI) / 4;
@@ -1514,7 +1580,7 @@
           const px = cx + Math.cos(phiP) * pRadiusPx;
           const py = cy + Math.sin(phiP) * pRadiusPx;
 
-          ctx.strokeStyle = "#1d4ed8";
+          ctx.strokeStyle = "#7dd3fc";
           ctx.lineWidth = 2.2;
           ctx.beginPath();
           ctx.moveTo(cx, cy);
@@ -1523,7 +1589,7 @@
 
           // Orbit dashed ring of point P
           ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = "rgba(15, 23, 42, 0.22)";
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
           ctx.lineWidth = 1.2;
           ctx.beginPath();
           ctx.arc(cx, cy, pRadiusPx, 0, TWO_PI);
@@ -1531,7 +1597,7 @@
           ctx.setLineDash([]);
 
           // Center hub
-          ctx.fillStyle = "#0f172a";
+          ctx.fillStyle = "#f8fafc";
           ctx.beginPath();
           ctx.arc(cx, cy, 4.5, 0, TWO_PI);
           ctx.fill();
@@ -1553,20 +1619,20 @@
 
           if (state.showV && Math.abs(v) > 0.05) {
             const lv = scaleV(v);
-            drawArrow(ctx, px, py, px + tx * lv, py + ty * lv, "#2563eb", 2.4, "v");
+            drawArrow(ctx, px, py, px + tx * lv, py + ty * lv, "#38bdf8", 2.5, "v");
           }
           if (state.showAt && Math.abs(at) > 0.02) {
             const lat = scaleA(at);
-            drawArrow(ctx, px, py, px + tx * lat, py + ty * lat, "#059669", 2.4, "a_t");
+            drawArrow(ctx, px, py, px + tx * lat, py + ty * lat, "#34d399", 2.5, "a_t");
           }
           if (state.showAc && ac > 0.05) {
             const lac = scaleA(ac);
-            drawArrow(ctx, px, py, px + rxIn * lac, py + ryIn * lac, "#dc2626", 2.4, "a_c", { x: -12, y: -9 });
+            drawArrow(ctx, px, py, px + rxIn * lac, py + ryIn * lac, "#fb7185", 2.5, "a_c", { x: -12, y: -9 });
           }
           if (state.showAnet && Math.hypot(at, ac) > 0.05) {
             const lat = scaleA(at);
             const lac = scaleA(ac);
-            drawArrow(ctx, px, py, px + tx * lat + rxIn * lac, py + ty * lat + ryIn * lac, "#7c3aed", 2.6, "a_net", { x: -16, y: 15 });
+            drawArrow(ctx, px, py, px + tx * lat + rxIn * lac, py + ty * lat + ryIn * lac, "#c084fc", 2.7, "a_net", { x: -16, y: 15 });
           }
 
           // Point P dot
@@ -1578,10 +1644,10 @@
           ctx.fill();
           ctx.stroke();
 
-          ctx.fillStyle = "#0f172a";
+          ctx.fillStyle = "#f1f5f9";
           ctx.font = "700 12px -apple-system, sans-serif";
           ctx.fillText("P (r = " + state.r.toFixed(2) + " m)", 14, 22);
-          ctx.fillStyle = "#475569";
+          ctx.fillStyle = "#94a3b8";
           ctx.font = "600 11.5px -apple-system, sans-serif";
           ctx.fillText("CCW = positive \u03c9", w - 122, 22);
           ctx.restore();
@@ -1601,14 +1667,14 @@
           const yOf = (val) => padT + gh * 0.5 - (val / wMax) * (gh * 0.46);
 
           // Axes
-          ctx.strokeStyle = "#cbd5e1";
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + gh);
           ctx.moveTo(padL, yOf(0)); ctx.lineTo(padL + gw, yOf(0));
           ctx.stroke();
 
-          ctx.fillStyle = "#64748b";
+          ctx.fillStyle = "#94a3b8";
           ctx.font = "600 10.5px -apple-system, sans-serif";
           ctx.fillText("+16", 12, yOf(16) + 4);
           ctx.fillText("0", 30, yOf(0) + 4);
@@ -1623,7 +1689,7 @@
             state.history.forEach((pt) => ctx.lineTo(xOf(pt.t), yOf(Math.max(-wMax, Math.min(wMax, pt.w)))));
             ctx.lineTo(xOf(state.history[state.history.length - 1].t), yOf(0));
             ctx.closePath();
-            ctx.fillStyle = "rgba(37, 99, 235, 0.14)";
+            ctx.fillStyle = "rgba(56, 189, 248, 0.18)";
             ctx.fill();
 
             ctx.beginPath();
@@ -1632,17 +1698,17 @@
               const y = yOf(Math.max(-wMax, Math.min(wMax, pt.w)));
               if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
             });
-            ctx.strokeStyle = "#2563eb";
-            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = "#38bdf8";
+            ctx.lineWidth = 2.6;
             ctx.stroke();
           }
 
           // Current marker
           const cx = xOf(state.t);
           const cy = yOf(Math.max(-wMax, Math.min(wMax, state.omega)));
-          ctx.fillStyle = "#dc2626";
+          ctx.fillStyle = "#fb7185";
           ctx.beginPath();
-          ctx.arc(cx, cy, 4.5, 0, TWO_PI);
+          ctx.arc(cx, cy, 4.8, 0, TWO_PI);
           ctx.fill();
         }
 
@@ -1662,7 +1728,7 @@
           els.valRevs.textContent = revs.toFixed(2) + " rev";
           els.valAt.textContent = at.toFixed(2) + " m/s\u00b2";
           els.valAc.textContent = ac.toFixed(1) + " m/s\u00b2";
-          els.netTag.textContent = "a_net = " + anet.toFixed(1) + " m/s\u00b2 \u00b7 \u03c6 = " + phiDeg.toFixed(1) + "\u00b0";
+          els.netTag.innerHTML = "a<sub>net</sub> = " + anet.toFixed(1) + " m/s<sup>2</sup> &middot; &phi; = " + phiDeg.toFixed(1) + "&deg;";
 
           renderDisc();
           renderGraph();
@@ -1679,7 +1745,7 @@
           els.slAlpha.value = p.alpha;
           els.slR.value = p.r;
           els.chkStop.checked = p.stopAtZero;
-          els.banner.textContent = p.name;
+          els.banner.innerHTML = p.name;
           document.querySelectorAll("[data-m1-preset]").forEach((b) => b.classList.toggle("active", b.dataset.m1Preset === key));
           resetSim();
         }
@@ -1699,7 +1765,7 @@
             els.qTabs.appendChild(btn);
           });
           const cur = QUIZZES[state.quizIdx];
-          els.qText.textContent = cur.q;
+          els.qText.innerHTML = fmtMath(cur.q);
           els.qOpts.innerHTML = "";
           els.qFb.className = "quiz-fb";
           els.qFb.textContent = "";
@@ -1707,7 +1773,7 @@
             const b = document.createElement("button");
             b.type = "button";
             b.className = "quiz-opt";
-            b.textContent = opt;
+            b.innerHTML = fmtMath(opt);
             b.addEventListener("click", () => {
               const all = els.qOpts.querySelectorAll(".quiz-opt");
               all.forEach((el, i) => {
@@ -1716,7 +1782,7 @@
                 else if (i === idx) el.classList.add("wrong");
               });
               els.qFb.className = "quiz-fb show " + (idx === cur.ans ? "ok" : "no");
-              els.qFb.textContent = (idx === cur.ans ? "Correct! " : "Not quite — ") + cur.exp;
+              els.qFb.innerHTML = (idx === cur.ans ? "<strong>Correct!</strong> " : "<strong>Not quite &mdash;</strong> ") + fmtMath(cur.exp);
             });
             els.qOpts.appendChild(b);
           });
@@ -1944,7 +2010,7 @@
           } else if (style === "hollow") {
             ctx.fillStyle = color;
             ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = "#f8fafc";
+            ctx.fillStyle = "#0b1426";
             ctx.beginPath(); ctx.arc(0, 0, r * 0.62, 0, Math.PI * 2); ctx.fill();
           } else {
             ctx.strokeStyle = color;
@@ -1952,7 +2018,7 @@
             ctx.beginPath(); ctx.arc(0, 0, r - 2.5, 0, Math.PI * 2); ctx.stroke();
           }
           // Orientation spoke
-          ctx.strokeStyle = style === "ring" ? "#0f172a" : "#ffffff";
+          ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 2;
           ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(r - 2, 0); ctx.stroke();
           ctx.fillStyle = "#fbbf24";
@@ -1986,8 +2052,8 @@
           const botY = baseY;
 
           // Ramp triangle
-          ctx.fillStyle = "#e2e8f0";
-          ctx.strokeStyle = "#64748b";
+          ctx.fillStyle = "rgba(30, 58, 138, 0.32)";
+          ctx.strokeStyle = "#38bdf8";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(topX, topY);
@@ -1998,12 +2064,12 @@
           ctx.stroke();
 
           // Angle arc
-          ctx.strokeStyle = "#2563eb";
+          ctx.strokeStyle = "#38bdf8";
           ctx.lineWidth = 1.8;
           ctx.beginPath();
           ctx.arc(botX, botY, 34, Math.PI, Math.PI + rad, false);
           ctx.stroke();
-          ctx.fillStyle = "#1d4ed8";
+          ctx.fillStyle = "#7dd3fc";
           ctx.font = "700 12px -apple-system, sans-serif";
           ctx.fillText("\u03b8 = " + state.theta + "\u00b0", botX - 84, botY - 10);
 
@@ -2024,7 +2090,7 @@
           ctx.restore();
 
           // Distance ticks
-          ctx.fillStyle = "#475569";
+          ctx.fillStyle = "#cbd5e1";
           ctx.font = "600 10.5px -apple-system, sans-serif";
           [0, 5, 10].forEach((m) => {
             const frac = m / TRACK_L;
@@ -2040,16 +2106,16 @@
           const bx = topX + ux * rampPx * fB + nx * radPx;
           const by = topY + uy * rampPx * fB + ny * radPx;
 
-          drawBodyGlyph(ctx, ax, ay, radPx, rA.angle, rA.sh.style, "#2563eb", "A");
-          drawBodyGlyph(ctx, bx, by, radPx, rB.angle, rB.sh.style, "#dc2626", "B");
+          drawBodyGlyph(ctx, ax, ay, radPx, rA.angle, rA.sh.style, "#38bdf8", "A");
+          drawBodyGlyph(ctx, bx, by, radPx, rB.angle, rB.sh.style, "#fb7185", "B");
         }
 
         function setBar(el, r) {
           el.innerHTML =
             '<div class="bar-seg" style="width:' + r.pe.toFixed(1) + '%;background:#64748b"></div>' +
-            '<div class="bar-seg" style="width:' + r.kt.toFixed(1) + '%;background:#2563eb"></div>' +
-            '<div class="bar-seg" style="width:' + r.kr.toFixed(1) + '%;background:#059669"></div>' +
-            '<div class="bar-seg" style="width:' + r.heat.toFixed(1) + '%;background:#d97706"></div>';
+            '<div class="bar-seg" style="width:' + r.kt.toFixed(1) + '%;background:#38bdf8"></div>' +
+            '<div class="bar-seg" style="width:' + r.kr.toFixed(1) + '%;background:#34d399"></div>' +
+            '<div class="bar-seg" style="width:' + r.heat.toFixed(1) + '%;background:#fbbf24"></div>';
         }
 
         function render() {
@@ -2063,10 +2129,10 @@
           els.enLblA.textContent = "Body A \u2014 " + rA.sh.name;
           els.enLblB.textContent = "Body B \u2014 " + rB.sh.name;
           const fmtEn = (r) =>
-            "U: " + r.pe.toFixed(0) + "% | K_t: " + r.kt.toFixed(0) + "% | K_r: " + r.kr.toFixed(0) + "%" +
+            "U: " + r.pe.toFixed(0) + "% | K<sub>t</sub>: " + r.kt.toFixed(0) + "% | K<sub>r</sub>: " + r.kr.toFixed(0) + "%" +
             (r.heat > 0.5 ? " | Heat: " + r.heat.toFixed(0) + "%" : "");
-          els.enTxtA.textContent = fmtEn(rA);
-          els.enTxtB.textContent = fmtEn(rB);
+          els.enTxtA.innerHTML = fmtEn(rA);
+          els.enTxtB.innerHTML = fmtEn(rB);
           setBar(els.barA, rA);
           setBar(els.barB, rB);
 
@@ -2080,7 +2146,7 @@
               "<td>" + r.kRatio.toFixed(2) + "</td>" +
               "<td>" + (r.finished ? r.tFinish.toFixed(2) + " s" : "&mdash;") + "</td>" +
             "</tr>";
-          els.tbody.innerHTML = rowHtml(rA, "#2563eb") + rowHtml(rB, "#dc2626");
+          els.tbody.innerHTML = rowHtml(rA, "#38bdf8") + rowHtml(rB, "#fb7185");
 
           renderCanvas(rA, rB);
         }
@@ -2096,7 +2162,7 @@
           els.selB.value = p.bodyB;
           els.slTheta.value = p.theta;
           els.slMu.value = p.mu;
-          els.banner.textContent = p.banner;
+          els.banner.innerHTML = p.banner;
           document.querySelectorAll("[data-m2-preset]").forEach((b) => b.classList.toggle("active", b.dataset.m2Preset === key));
           resetSim();
         }
@@ -2116,7 +2182,7 @@
             els.qTabs.appendChild(btn);
           });
           const cur = QUIZZES[state.quizIdx];
-          els.qText.textContent = cur.q;
+          els.qText.innerHTML = fmtMath(cur.q);
           els.qOpts.innerHTML = "";
           els.qFb.className = "quiz-fb";
           els.qFb.textContent = "";
@@ -2124,7 +2190,7 @@
             const b = document.createElement("button");
             b.type = "button";
             b.className = "quiz-opt";
-            b.textContent = opt;
+            b.innerHTML = fmtMath(opt);
             b.addEventListener("click", () => {
               const all = els.qOpts.querySelectorAll(".quiz-opt");
               all.forEach((el, i) => {
@@ -2133,7 +2199,7 @@
                 else if (i === idx) el.classList.add("wrong");
               });
               els.qFb.className = "quiz-fb show " + (idx === cur.ans ? "ok" : "no");
-              els.qFb.textContent = (idx === cur.ans ? "Correct! " : "Not quite — ") + cur.exp;
+              els.qFb.innerHTML = (idx === cur.ans ? "<strong>Correct!</strong> " : "<strong>Not quite &mdash;</strong> ") + fmtMath(cur.exp);
             });
             els.qOpts.appendChild(b);
           });
@@ -2188,11 +2254,11 @@
             r1: 800, r2: 1000, rb: 900, L: 1.0, ay: 0.0
           },
           elevator: {
-            banner: "Preset: Upward Elevator (a_y = +5 m/s\u00b2) \u2014 Watch Depth Stay Constant!",
+            banner: "Preset: Upward Elevator (a<sub>y</sub> = +5 m/s<sup>2</sup>) &mdash; Watch Depth Stay Constant!",
             r1: 800, r2: 1000, rb: 900, L: 1.0, ay: 5.0
           },
           sunk: {
-            banner: "Preset: Heavy Block (\u03c1_b > \u03c1\u2082) \u2014 Floor Normal Force N > 0",
+            banner: "Preset: Heavy Block (&rho;<sub>b</sub> > &rho;<sub>2</sub>) &mdash; Floor Normal Force N > 0",
             r1: 800, r2: 1200, rb: 1800, L: 1.0, ay: 0.0
           }
         };
@@ -2360,7 +2426,7 @@
           ctx.stroke();
 
           // Tank walls
-          ctx.strokeStyle = "#334155";
+          ctx.strokeStyle = "#94a3b8";
           ctx.lineWidth = 3;
           ctx.beginPath();
           ctx.moveTo(tankL, surfY - 46);
@@ -2371,10 +2437,10 @@
 
           // Liquid labels
           ctx.font = "600 11px -apple-system, sans-serif";
-          ctx.fillStyle = "#92400e";
-          ctx.fillText("\u03c1\u2081 = " + sol.r1 + " kg/m\u00b3", tankL + 8, surfY + 18);
-          ctx.fillStyle = "#075985";
-          ctx.fillText("\u03c1\u2082 = " + sol.r2 + " kg/m\u00b3", tankL + 8, ifaceY + 18);
+          ctx.fillStyle = "#fde68a";
+          drawSubText(ctx, "\u03c1_1 = " + sol.r1 + " kg/m\u00b3", tankL + 8, surfY + 18, 11.5, "600");
+          ctx.fillStyle = "#bae6fd";
+          drawSubText(ctx, "\u03c1_2 = " + sol.r2 + " kg/m\u00b3", tankL + 8, ifaceY + 18, 11.5, "600");
 
           // Cylinder block
           const cylW = Math.min(72, tankW * 0.34);
@@ -2387,19 +2453,26 @@
           grad.addColorStop(0.5, "#64748b");
           grad.addColorStop(1, "#334155");
           ctx.fillStyle = grad;
-          ctx.strokeStyle = "#0f172a";
+          ctx.strokeStyle = "#e2e8f0";
           ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.roundRect(cylX, cylY, cylW, cylH, 4);
+          const rr = 4;
+          ctx.moveTo(cylX + rr, cylY);
+          ctx.lineTo(cylX + cylW - rr, cylY);
+          ctx.quadraticCurveTo(cylX + cylW, cylY, cylX + cylW, cylY + rr);
+          ctx.lineTo(cylX + cylW, cylY + cylH - rr);
+          ctx.quadraticCurveTo(cylX + cylW, cylY + cylH, cylX + cylW - rr, cylY + cylH);
+          ctx.lineTo(cylX + rr, cylY + cylH);
+          ctx.quadraticCurveTo(cylX, cylY + cylH, cylX, cylY + cylH - rr);
+          ctx.lineTo(cylX, cylY + rr);
+          ctx.quadraticCurveTo(cylX, cylY, cylX + rr, cylY);
+          ctx.closePath();
           ctx.fill();
           ctx.stroke();
 
           // Block density label
           ctx.fillStyle = "#ffffff";
-          ctx.font = "700 11px -apple-system, sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("\u03c1_b=" + sol.rb, cylX + cylW * 0.5, cylY + cylH * 0.5 + 4);
-          ctx.textAlign = "left";
+          drawSubText(ctx, "\u03c1_b = " + sol.rb, cylX + cylW * 0.5, cylY + cylH * 0.5 + 4, 11.5, "700", "center");
 
           // Force vectors on cylinder
           const midX = cylX + cylW * 0.5;
@@ -2452,7 +2525,7 @@
           // P(y) piecewise linear curve
           const pIface = sol.pAt(H1);
           const pBotTank = sol.pAt(H1 + H2);
-          ctx.strokeStyle = "#2563eb";
+          ctx.strokeStyle = "#38bdf8";
           ctx.lineWidth = 2.8;
           ctx.beginPath();
           ctx.moveTo(xP(0), yD(0));
@@ -2474,19 +2547,19 @@
           ctx.fill();
 
           // Graph labels
-          ctx.fillStyle = "#0f172a";
+          ctx.fillStyle = "#f1f5f9";
           ctx.font = "700 11.5px -apple-system, sans-serif";
           ctx.fillText("Gauge Pressure P (kPa) \u2192", gL, surfY - 12);
-          ctx.fillStyle = "#475569";
+          ctx.fillStyle = "#cbd5e1";
           ctx.font = "600 10.5px -apple-system, sans-serif";
           ctx.fillText("0", gL - 12, surfY + 4);
           ctx.fillText("2m", gL - 20, ifaceY + 4);
           ctx.fillText("4m", gL - 20, botY + 4);
           ctx.fillText(pMax + " kPa", gL + gW - 38, surfY - 12);
 
-          ctx.fillStyle = "#0284c7";
+          ctx.fillStyle = "#38bdf8";
           ctx.fillText("Kink: " + pIface.toFixed(1) + " kPa", Math.min(gL + gW - 88, xP(pIface) + 8), ifaceY - 6);
-          ctx.fillStyle = "#dc2626";
+          ctx.fillStyle = "#fb7185";
           ctx.fillText("Block base: " + pCylBot.toFixed(1) + " kPa", Math.min(gL + gW - 110, xP(pCylBot) + 8), Math.min(botY - 8, yD(sol.yBot) + 14));
         }
 
@@ -2514,8 +2587,8 @@
           const pct = (x) => ((x / sol.L) * 100).toFixed(1) + "%";
           els.tbody.innerHTML =
             "<tr><td><strong>Above Surface (Air)</strong></td><td>" + sol.hAir.toFixed(2) + " m</td><td>" + pct(sol.hAir) + "</td><td>0 N</td><td>0.0 kPa</td></tr>" +
-            '<tr><td style="color:#b45309;font-weight:700">Layer 1 (Top Liquid)</td><td>' + sol.h1.toFixed(2) + " m</td><td>" + pct(sol.h1) + "</td><td>" + sol.Fb1.toFixed(0) + " N</td><td>" + sol.pAt(H1).toFixed(1) + " kPa</td></tr>" +
-            '<tr><td style="color:#0369a1;font-weight:700">Layer 2 (Bottom Liquid)</td><td>' + sol.h2.toFixed(2) + " m</td><td>" + pct(sol.h2) + "</td><td>" + sol.Fb2.toFixed(0) + " N</td><td>" + sol.pAt(H1 + H2).toFixed(1) + " kPa</td></tr>";
+            '<tr><td style="color:#fbbf24;font-weight:700">Layer 1 (Top Liquid)</td><td>' + sol.h1.toFixed(2) + " m</td><td>" + pct(sol.h1) + "</td><td>" + sol.Fb1.toFixed(0) + " N</td><td>" + sol.pAt(H1).toFixed(1) + " kPa</td></tr>" +
+            '<tr><td style="color:#38bdf8;font-weight:700">Layer 2 (Bottom Liquid)</td><td>' + sol.h2.toFixed(2) + " m</td><td>" + pct(sol.h2) + "</td><td>" + sol.Fb2.toFixed(0) + " N</td><td>" + sol.pAt(H1 + H2).toFixed(1) + " kPa</td></tr>";
 
           renderCanvas(sol);
         }
@@ -2547,7 +2620,7 @@
           els.slRb.value = p.rb;
           els.slL.value = p.L;
           els.slAy.value = p.ay;
-          els.banner.textContent = p.banner;
+          els.banner.innerHTML = p.banner;
           document.querySelectorAll("[data-m3-preset]").forEach((b) => b.classList.toggle("active", b.dataset.m3Preset === key));
           render();
         }
@@ -2567,7 +2640,7 @@
             els.qTabs.appendChild(btn);
           });
           const cur = QUIZZES[state.quizIdx];
-          els.qText.textContent = cur.q;
+          els.qText.innerHTML = fmtMath(cur.q);
           els.qOpts.innerHTML = "";
           els.qFb.className = "quiz-fb";
           els.qFb.textContent = "";
@@ -2575,7 +2648,7 @@
             const b = document.createElement("button");
             b.type = "button";
             b.className = "quiz-opt";
-            b.textContent = opt;
+            b.innerHTML = fmtMath(opt);
             b.addEventListener("click", () => {
               const all = els.qOpts.querySelectorAll(".quiz-opt");
               all.forEach((el, i) => {
@@ -2584,7 +2657,7 @@
                 else if (i === idx) el.classList.add("wrong");
               });
               els.qFb.className = "quiz-fb show " + (idx === cur.ans ? "ok" : "no");
-              els.qFb.textContent = (idx === cur.ans ? "Correct! " : "Not quite — ") + cur.exp;
+              els.qFb.innerHTML = (idx === cur.ans ? "<strong>Correct!</strong> " : "<strong>Not quite &mdash;</strong> ") + fmtMath(cur.exp);
             });
             els.qOpts.appendChild(b);
           });
@@ -2652,12 +2725,24 @@
         else if (activeMod === "m3") Mod3.render();
       });
 
-      window.addEventListener("load", () => {
+      function boot() {
         HeroBg.start();
         const initial = (location.hash || "").replace("#", "");
         switchModule(["m1", "m2", "m3"].includes(initial) ? initial : "m1", false);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot);
+      } else {
+        boot();
+      }
+      window.addEventListener("load", () => {
+        if (activeMod === "m1") Mod1.render();
+        else if (activeMod === "m2") Mod2.render();
+        else if (activeMod === "m3") Mod3.render();
       });
     })();
   </script>
 </body>
 </html>
+```
